@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olidor Group - Gate 1 Product Development Brief</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --aps-shell-header: #354a5f;
+            --aps-shell-navigation: #2c3e50;
+            --aps-brand-highlight: #0a6ed1;
+            --aps-semantic-positive: #107e3e;
+            --aps-semantic-warning: #e9730c;
+            --aps-semantic-negative: #bb0000;
+            --aps-semantic-info: #0854a0;
+            --aps-tile-background: #ffffff;
+            --aps-background: #f5f6f7;
+            --aps-border: #e5e5e5;
+            --aps-text-primary: #32363a;
+            --aps-text-secondary: #6a6d70;
+            --aps-text-tertiary: #89919a;
+            --olidor-accent: #1a5f2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--aps-background);
+            color: var(--aps-text-primary);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Shell Header */
+        .shell-header {
+            background: var(--aps-shell-header);
+            padding: 0 24px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .shell-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .shell-logo svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Navigation */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: white;
+            border-bottom: 1px solid var(--aps-border);
+            margin-top: 48px;
+            font-size: 13px;
+        }
+
+        .breadcrumb a {
+            color: var(--aps-brand-highlight);
+            text-decoration: none;
+        }
+
+        .breadcrumb span {
+            color: var(--aps-text-tertiary);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: white;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--aps-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--aps-text-primary);
+            margin-bottom: 4px;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: var(--aps-text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: var(--aps-brand-highlight);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #085cad;
+        }
+
+        .btn-secondary {
+            background: white;
+            border-color: var(--aps-border);
+            color: var(--aps-text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--aps-background);
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            gap: 6px;
+        }
+
+        .status-draft {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .status-in-progress {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Customer Summary Card */
+        .summary-card {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--aps-border);
+            padding: 20px;
+            margin-bottom: 24px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+        }
+
+        .summary-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .summary-label {
+            font-size: 12px;
+            color: var(--aps-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--aps-text-primary);
+        }
+
+        /* Progress Steps */
+        .gate-progress {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--aps-border);
+            margin-bottom: 24px;
+            gap: 0;
+        }
+
+        .gate-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            flex: 1;
+            max-width: 180px;
+        }
+
+        .gate-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: calc(50% + 25px);
+            width: calc(100% - 50px);
+            height: 2px;
+            background: var(--aps-border);
+        }
+
+        .gate-step.completed:not(:last-child)::after {
+            background: var(--aps-semantic-positive);
+        }
+
+        .gate-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            border: 2px solid var(--aps-border);
+            background: white;
+            color: var(--aps-text-tertiary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .gate-step.active .gate-circle {
+            border-color: var(--aps-brand-highlight);
+            background: var(--aps-brand-highlight);
+            color: white;
+        }
+
+        .gate-step.completed .gate-circle {
+            border-color: var(--aps-semantic-positive);
+            background: var(--aps-semantic-positive);
+            color: white;
+        }
+
+        .gate-label {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--aps-text-secondary);
+            text-align: center;
+        }
+
+        .gate-step.active .gate-label {
+            color: var(--aps-brand-highlight);
+            font-weight: 500;
+        }
+
+        /* Development Track Selection */
+        .track-selection {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--aps-border);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .track-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .track-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .track-option {
+            border: 2px solid var(--aps-border);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .track-option:hover {
+            border-color: var(--aps-brand-highlight);
+            transform: translateY(-2px);
+        }
+
+        .track-option.selected {
+            border-color: var(--aps-brand-highlight);
+            background: #e8f4fd;
+        }
+
+        .track-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .track-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .track-gate {
+            font-size: 11px;
+            color: var(--aps-brand-highlight);
+            font-weight: 500;
+        }
+
+        .track-desc {
+            font-size: 12px;
+            color: var(--aps-text-secondary);
+            margin-top: 8px;
+        }
+
+        /* Section Tabs */
+        .section-tabs {
+            display: flex;
+            background: white;
+            border: 1px solid var(--aps-border);
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            overflow-x: auto;
+        }
+
+        .section-tab {
+            padding: 14px 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--aps-text-secondary);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            background: var(--aps-background);
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .section-tab:hover {
+            color: var(--aps-text-primary);
+        }
+
+        .section-tab.active {
+            background: white;
+            color: var(--aps-brand-highlight);
+            border-bottom-color: var(--aps-brand-highlight);
+        }
+
+        .tab-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .indicator-complete {
+            background: var(--aps-semantic-positive);
+        }
+
+        .indicator-warning {
+            background: var(--aps-semantic-warning);
+        }
+
+        .indicator-pending {
+            background: var(--aps-text-tertiary);
+        }
+
+        /* Form Section */
+        .form-section {
+            background: white;
+            border: 1px solid var(--aps-border);
+            border-radius: 0 0 8px 8px;
+            padding: 24px;
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--aps-border);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--aps-text-primary);
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--aps-text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .form-grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .form-full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--aps-text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-label.required::after {
+            content: ' *';
+            color: var(--aps-semantic-negative);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--aps-border);
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.15s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--aps-brand-highlight);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-hint {
+            font-size: 11px;
+            color: var(--aps-text-tertiary);
+            margin-top: 4px;
+        }
+
+        /* Radio/Checkbox Group */
+        .option-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .option-item input[type="radio"],
+        .option-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--aps-brand-highlight);
+        }
+
+        /* Checkbox Card Grid */
+        .checkbox-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .checkbox-card {
+            border: 1px solid var(--aps-border);
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-card:hover {
+            border-color: var(--aps-brand-highlight);
+        }
+
+        .checkbox-card.checked {
+            border-color: var(--aps-brand-highlight);
+            background: #f0f7ff;
+        }
+
+        .checkbox-card input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--aps-brand-highlight);
+        }
+
+        .checkbox-card-label {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Sensory Profile Section */
+        .sensory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .sensory-card {
+            background: var(--aps-background);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .sensory-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .sensory-title {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .sensory-card textarea {
+            width: 100%;
+            min-height: 80px;
+            border: 1px solid var(--aps-border);
+            border-radius: 4px;
+            padding: 8px;
+            font-size: 13px;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid var(--aps-brand-highlight);
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 20px;
+        }
+
+        .info-box-title {
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--aps-brand-highlight);
+            margin-bottom: 4px;
+        }
+
+        .info-box-text {
+            font-size: 13px;
+            color: var(--aps-text-secondary);
+        }
+
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed var(--aps-border);
+            border-radius: 8px;
+            padding: 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .file-upload:hover {
+            border-color: var(--aps-brand-highlight);
+            background: #f8fbff;
+        }
+
+        .file-upload-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .file-upload-text {
+            font-size: 14px;
+            color: var(--aps-text-secondary);
+        }
+
+        .file-upload-hint {
+            font-size: 12px;
+            color: var(--aps-text-tertiary);
+            margin-top: 8px;
+        }
+
+        /* Uploaded Files List */
+        .uploaded-files {
+            margin-top: 16px;
+        }
+
+        .uploaded-file {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            background: var(--aps-background);
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .uploaded-file-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .uploaded-file-icon {
+            font-size: 20px;
+        }
+
+        .uploaded-file-name {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .uploaded-file-size {
+            font-size: 12px;
+            color: var(--aps-text-tertiary);
+        }
+
+        .uploaded-file-remove {
+            color: var(--aps-semantic-negative);
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* Timeline/Milestones */
+        .milestone-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .milestone-item {
+            display: grid;
+            grid-template-columns: 200px 1fr 120px;
+            gap: 16px;
+            align-items: center;
+            padding: 12px;
+            background: var(--aps-background);
+            border-radius: 8px;
+        }
+
+        .milestone-name {
+            font-weight: 500;
+            font-size: 13px;
+        }
+
+        .milestone-date {
+            padding: 8px 12px;
+            border: 1px solid var(--aps-border);
+            border-radius: 4px;
+            font-size: 13px;
+            background: white;
+        }
+
+        .milestone-status {
+            text-align: center;
+        }
+
+        /* Footer Actions */
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 24px;
+            background: white;
+            border-top: 1px solid var(--aps-border);
+            position: sticky;
+            bottom: 0;
+            margin-top: 24px;
+            border-radius: 8px;
+        }
+
+        .progress-indicator {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--aps-text-secondary);
+        }
+
+        .progress-bar {
+            width: 200px;
+            height: 8px;
+            background: var(--aps-border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--aps-brand-highlight);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .track-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .sensory-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .checkbox-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .summary-card {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .track-options {
+                grid-template-columns: 1fr;
+            }
+            .sensory-grid {
+                grid-template-columns: 1fr;
+            }
+            .checkbox-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Shell Header -->
+    <header class="shell-header">
+        <div class="shell-logo">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span>Olidor Group</span>
+        </div>
+        <div style="color: white; font-size: 13px;">
+            Karimix Manufacturing
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <a href="#">CRM</a>
+        <span>›</span>
+        <a href="#">Product Requests</a>
+        <span>›</span>
+        <a href="#">PRQ-2026-0042</a>
+        <span>›</span>
+        <span>Gate 1 Brief</span>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Gate 1: Product Development Brief</h1>
+            <p class="page-subtitle">Define product specifications, requirements, and development targets</p>
+        </div>
+        <div class="header-actions">
+            <span class="status-badge status-in-progress">
+                <span>●</span> In Progress
+            </span>
+            <button class="btn btn-secondary">Preview Brief</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Customer Summary -->
+        <div class="summary-card">
+            <div class="summary-item">
+                <span class="summary-label">Customer</span>
+                <span class="summary-value">Shepherd Neame Ltd</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Project Reference</span>
+                <span class="summary-value">PRQ-2026-0042</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Product Name</span>
+                <span class="summary-value">Kentish Ale BBQ Sauce</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Gate 0 Approved</span>
+                <span class="summary-value" style="color: var(--aps-semantic-positive);">✓ 07 Jan 2026</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Target Launch</span>
+                <span class="summary-value">Q2 2026</span>
+            </div>
+        </div>
+
+        <!-- Gate Progress -->
+        <div class="gate-progress">
+            <div class="gate-step completed">
+                <div class="gate-circle">✓</div>
+                <span class="gate-label">Lead Capture</span>
+            </div>
+            <div class="gate-step completed">
+                <div class="gate-circle">✓</div>
+                <span class="gate-label">Gate 0<br>Business Case</span>
+            </div>
+            <div class="gate-step active">
+                <div class="gate-circle">1</div>
+                <span class="gate-label">Gate 1<br>Product Brief</span>
+            </div>
+            <div class="gate-step">
+                <div class="gate-circle">2</div>
+                <span class="gate-label">Gate 2<br>Development</span>
+            </div>
+            <div class="gate-step">
+                <div class="gate-circle">3</div>
+                <span class="gate-label">Gate 3<br>Approval</span>
+            </div>
+        </div>
+
+        <!-- Development Track Selection -->
+        <div class="track-selection">
+            <h3 class="track-title">
+                <span>🔀</span> Development Track
+            </h3>
+            <div class="track-options">
+                <div class="track-option selected">
+                    <div class="track-icon">💡</div>
+                    <div class="track-name">New Concept</div>
+                    <div class="track-gate">Gate 1.2</div>
+                    <div class="track-desc">Brand new product developed from scratch</div>
+                </div>
+                <div class="track-option">
+                    <div class="track-icon">🎯</div>
+                    <div class="track-name">Benchmark</div>
+                    <div class="track-gate">Gate 1.3</div>
+                    <div class="track-desc">Match or improve on competitor product</div>
+                </div>
+                <div class="track-option">
+                    <div class="track-icon">📋</div>
+                    <div class="track-name">Exact Match</div>
+                    <div class="track-gate">Gate 1.4</div>
+                    <div class="track-desc">Replicate existing product specification</div>
+                </div>
+                <div class="track-option">
+                    <div class="track-icon">🔄</div>
+                    <div class="track-name">EPD / Extension</div>
+                    <div class="track-gate">Gate 1.1</div>
+                    <div class="track-desc">Existing product reformulation</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Tabs -->
+        <div class="section-tabs">
+            <div class="section-tab active" data-tab="product">
+                <span class="tab-indicator indicator-complete"></span>
+                Product Overview
+            </div>
+            <div class="section-tab" data-tab="concept">
+                <span class="tab-indicator indicator-warning"></span>
+                Concept & USP
+            </div>
+            <div class="section-tab" data-tab="sensory">
+                <span class="tab-indicator indicator-pending"></span>
+                Sensory Profile
+            </div>
+            <div class="section-tab" data-tab="technical">
+                <span class="tab-indicator indicator-pending"></span>
+                Technical Specs
+            </div>
+            <div class="section-tab" data-tab="packaging">
+                <span class="tab-indicator indicator-pending"></span>
+                Packaging
+            </div>
+            <div class="section-tab" data-tab="commercial">
+                <span class="tab-indicator indicator-pending"></span>
+                Commercial
+            </div>
+            <div class="section-tab" data-tab="documents">
+                <span class="tab-indicator indicator-pending"></span>
+                Documents
+            </div>
+        </div>
+
+        <!-- Form Sections -->
+        
+        <!-- Section 1: Product Overview -->
+        <div class="form-section active" id="section-product">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Product Overview</h2>
+                    <p class="section-subtitle">Basic product information and strategic positioning</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label required">Product Name</label>
+                    <input type="text" class="form-input" value="Kentish Ale BBQ Sauce">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Product Category</label>
+                    <select class="form-select">
+                        <option>Select category...</option>
+                        <option>Cooking Sauce</option>
+                        <option selected>Table Sauce / Condiment</option>
+                        <option>Dressing</option>
+                        <option>Marinade</option>
+                        <option>Dip</option>
+                        <option>Paste</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Authenticity Claims</label>
+                    <input type="text" class="form-input" placeholder="e.g. British, Artisan, Traditional" value="Kentish, Craft, Artisan">
+                </div>
+
+                <div class="form-group form-full">
+                    <label class="form-label required">Product Description (1-2 sentences)</label>
+                    <textarea class="form-textarea" placeholder="Describe the product concept clearly...">A rich, smoky barbecue sauce infused with Shepherd Neame's signature Kentish ale, featuring caramelised onions and a hint of English mustard. Designed as a premium table condiment for their pub chain's burger and grill menu.</textarea>
+                </div>
+
+                <div class="form-group form-full">
+                    <label class="form-label required">Strategic Goals</label>
+                    <textarea class="form-textarea" placeholder="What are the strategic objectives for this product?">Capitalise on craft/artisan food trend in foodservice. Create signature condiment range exclusive to Shepherd Neame pubs that reinforces their heritage brewing brand. Potential for retail extension if successful.</textarea>
+                </div>
+
+                <div class="form-group form-full">
+                    <label class="form-label">Brand Alignment</label>
+                    <textarea class="form-textarea" placeholder="How does this align with brand portfolio and values?">Aligns with Shepherd Neame's positioning as Britain's oldest brewer (est. 1698). Product should embody craft quality, Kentish provenance, and traditional British flavours with a contemporary twist.</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Concept & USP (New Concept Specific) -->
+        <div class="form-section" id="section-concept">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Concept & USP</h2>
+                    <p class="section-subtitle">What makes this product unique and compelling?</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-box-title">New Concept Development</div>
+                <div class="info-box-text">This section captures the unique selling proposition and market positioning for brand new product concepts.</div>
+            </div>
+
+            <div class="form-grid form-grid-2">
+                <div class="form-group">
+                    <label class="form-label required">Unique Selling Proposition (USP)</label>
+                    <textarea class="form-textarea" placeholder="What makes this different from competitors?">The only BBQ sauce made with authentic Kentish ale from Britain's oldest brewer. Unique flavour profile combining traditional British ingredients (ale, mustard, Bramley apple) with American BBQ tradition.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Core Consumer Need</label>
+                    <textarea class="form-textarea" placeholder="What problem does this solve?">Premium, authentic condiment that elevates pub food experience. Consumers seeking craft/artisan products with provenance story over mass-market alternatives.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Target Consumer</label>
+                    <textarea class="form-textarea" placeholder="Demographics: age, income, lifestyle...">Primary: 25-55 ABC1 pub diners seeking premium casual dining. Appreciate craft beer, quality ingredients, British heritage. Secondary: Home BBQ enthusiasts looking for premium condiments.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Usage Occasions</label>
+                    <textarea class="form-textarea" placeholder="How and where will they use this?">Primary: Table condiment for burgers, steaks, chips in pub setting. Secondary: Cooking glaze for ribs/wings. Tertiary: Home BBQ occasions, marinade base.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Suggested Serving Size</label>
+                    <input type="text" class="form-input" value="15g (1 tablespoon)" placeholder="e.g. 14g tablespoon">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Part of Range?</label>
+                    <div class="option-group" style="margin-top: 8px;">
+                        <label class="option-item">
+                            <input type="radio" name="range" checked>
+                            <span>Standalone</span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="range">
+                            <span>Part of planned range</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group form-full">
+                    <label class="form-label">Brand Character / Persona</label>
+                    <textarea class="form-textarea" placeholder="Describe the character this product should embody...">Heritage British craftsmanship meets contemporary food culture. Confident but not arrogant. Authentic provenance story. Premium quality without pretension. "The sauce your great-grandfather would approve of, but your Instagram followers will love."</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Sensory Profile -->
+        <div class="form-section" id="section-sensory">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Sensory Profile</h2>
+                    <p class="section-subtitle">Target organoleptic characteristics</p>
+                </div>
+            </div>
+
+            <div class="sensory-grid">
+                <div class="sensory-card">
+                    <div class="sensory-icon">👁️</div>
+                    <div class="sensory-title">Appearance</div>
+                    <textarea placeholder="Colour, texture, thickness, glossiness...">Deep amber-brown with reddish highlights. Semi-glossy finish. Medium-thick viscosity with visible caramelised onion pieces. Should coat a chip without dripping.</textarea>
+                </div>
+
+                <div class="sensory-card">
+                    <div class="sensory-icon">👃</div>
+                    <div class="sensory-title">Aroma</div>
+                    <textarea placeholder="Key aromatics on opening...">Initial: Sweet, smoky BBQ with malty ale notes. Secondary: Caramelised onion, subtle mustard warmth. No sharp vinegar or artificial smoke notes.</textarea>
+                </div>
+
+                <div class="sensory-card">
+                    <div class="sensory-icon">👅</div>
+                    <div class="sensory-title">Taste & Flavour</div>
+                    <textarea placeholder="Primary, secondary, tertiary notes...">Primary: Sweet tomato, rich molasses. Secondary: Malty ale depth, smoky paprika. Tertiary: Gentle English mustard heat, apple tartness. Finish: Clean, slightly tangy with lingering smokiness.</textarea>
+                </div>
+
+                <div class="sensory-card">
+                    <div class="sensory-icon">🤲</div>
+                    <div class="sensory-title">Mouthfeel & Texture</div>
+                    <textarea placeholder="Viscosity, particle size, textures...">Medium viscosity (coats spoon but flows). Smooth base with soft onion pieces (2-4mm). Not gloopy or stringy. Should feel substantial but not heavy.</textarea>
+                </div>
+            </div>
+
+            <div class="form-grid form-grid-2" style="margin-top: 24px;">
+                <div class="form-group">
+                    <label class="form-label">Heat Stability</label>
+                    <textarea class="form-textarea" placeholder="How should flavour perform when heated?">Flavour profile should remain stable when used as cooking glaze up to 180°C. Sweetness may intensify slightly. Ale notes should remain detectable. No bitter or burnt flavours when caramelised.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Viscosity Behaviour</label>
+                    <textarea class="form-textarea" placeholder="How should viscosity change with temperature?">Should thin slightly when heated for easier glazing application. Should not become watery. At fridge temperature, may thicken but should return to normal at room temp.</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Technical Specifications -->
+        <div class="form-section" id="section-technical">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Technical Specifications</h2>
+                    <p class="section-subtitle">Quality, safety, and regulatory requirements</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label required">Storage Requirements</label>
+                    <select class="form-select">
+                        <option selected>Ambient (store in cool, dry place)</option>
+                        <option>Ambient, refrigerate after opening</option>
+                        <option>Chilled (2-8°C)</option>
+                        <option>Frozen</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Target Shelf Life</label>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="number" class="form-input" style="width: 80px;" value="18">
+                        <span style="color: var(--aps-text-secondary);">months</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Use Within (after opening)</label>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="number" class="form-input" style="width: 80px;" value="8">
+                        <span style="color: var(--aps-text-secondary);">weeks</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Target pH</label>
+                    <input type="text" class="form-input" value="3.8 - 4.2" placeholder="e.g. 3.8 - 4.2">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Target Brix</label>
+                    <input type="text" class="form-input" value="45 - 50" placeholder="e.g. 45-50">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Target Water Activity (aw)</label>
+                    <input type="text" class="form-input" value="< 0.85" placeholder="e.g. < 0.85">
+                </div>
+            </div>
+
+            <h4 style="margin: 24px 0 16px; font-size: 14px; color: var(--aps-text-primary);">Allergen & Dietary Status</h4>
+            
+            <div class="checkbox-cards">
+                <label class="checkbox-card checked">
+                    <input type="checkbox" checked>
+                    <span class="checkbox-card-label">Contains Gluten</span>
+                </label>
+                <label class="checkbox-card checked">
+                    <input type="checkbox" checked>
+                    <span class="checkbox-card-label">Contains Mustard</span>
+                </label>
+                <label class="checkbox-card">
+                    <input type="checkbox">
+                    <span class="checkbox-card-label">Contains Celery</span>
+                </label>
+                <label class="checkbox-card">
+                    <input type="checkbox">
+                    <span class="checkbox-card-label">Contains Soya</span>
+                </label>
+                <label class="checkbox-card checked">
+                    <input type="checkbox" checked>
+                    <span class="checkbox-card-label">Vegetarian</span>
+                </label>
+                <label class="checkbox-card checked">
+                    <input type="checkbox" checked>
+                    <span class="checkbox-card-label">Vegan</span>
+                </label>
+                <label class="checkbox-card">
+                    <input type="checkbox">
+                    <span class="checkbox-card-label">Gluten Free</span>
+                </label>
+                <label class="checkbox-card">
+                    <input type="checkbox">
+                    <span class="checkbox-card-label">Halal</span>
+                </label>
+            </div>
+
+            <div class="form-grid form-grid-2" style="margin-top: 24px;">
+                <div class="form-group">
+                    <label class="form-label">Mandatory Ingredients</label>
+                    <textarea class="form-textarea" placeholder="Ingredients that must be included...">Shepherd Neame Spitfire Ale (free issue from customer), English mustard, Bramley apple, British tomatoes where seasonally available.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Ingredients to Avoid</label>
+                    <textarea class="form-textarea" placeholder="Ingredients that must NOT be included...">No artificial colours or flavours. No HFCS (use British sugar). No liquid smoke (use smoked paprika). No palm oil. No non-British meat derivatives.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Target Nutritional Values</label>
+                    <textarea class="form-textarea" placeholder="e.g. sugar per 100g, sodium levels...">Target &lt;25g sugar per 100g (lower than typical BBQ sauce). Sodium &lt;1.5g per 100g. No "high sugar" or "high salt" traffic light on front of pack.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Certifications Required</label>
+                    <div class="checkbox-cards" style="margin-top: 8px;">
+                        <label class="checkbox-card checked">
+                            <input type="checkbox" checked>
+                            <span class="checkbox-card-label">BRCGS</span>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox">
+                            <span class="checkbox-card-label">Organic</span>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox">
+                            <span class="checkbox-card-label">SEDEX</span>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox">
+                            <span class="checkbox-card-label">Kosher</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Packaging -->
+        <div class="form-section" id="section-packaging">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Packaging & Labelling</h2>
+                    <p class="section-subtitle">Primary and secondary packaging requirements</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label required">Primary Pack Format</label>
+                    <select class="form-select">
+                        <option>Select format...</option>
+                        <option>Poly Pouch</option>
+                        <option selected>Glass Jar</option>
+                        <option>Glass Bottle</option>
+                        <option>Plastic Bottle</option>
+                        <option>Squeezable Bottle</option>
+                        <option>Sachet</option>
+                        <option>Bucket/Pail</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Pack Size</label>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="number" class="form-input" style="width: 100px;" value="280">
+                        <select class="form-select" style="width: 80px;">
+                            <option selected>g</option>
+                            <option>ml</option>
+                            <option>kg</option>
+                            <option>L</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Additional Sizes</label>
+                    <input type="text" class="form-input" placeholder="e.g. 500g catering size" value="2.5kg catering bucket">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Branding</label>
+                    <div class="option-group" style="margin-top: 8px;">
+                        <label class="option-item">
+                            <input type="radio" name="branding" checked>
+                            <span>Customer Brand</span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="branding">
+                            <span>Karimix Brand</span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="branding">
+                            <span>White Label</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Case Configuration</label>
+                    <input type="text" class="form-input" value="6 x 280g" placeholder="e.g. 6 x 280g">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Cases per Pallet</label>
+                    <input type="number" class="form-input" value="120" placeholder="e.g. 120">
+                </div>
+
+                <div class="form-group form-full">
+                    <label class="form-label">Design & Labelling Requirements</label>
+                    <textarea class="form-textarea" placeholder="Any specific design constraints, existing templates, labelling requirements...">Customer to provide artwork. Must feature Shepherd Neame logo and "Made with Spitfire Ale" claim prominently. Label to include brewing heritage story. QR code linking to pairing suggestions. Recyclable packaging messaging required.</textarea>
+                </div>
+
+                <div class="form-group form-full">
+                    <label class="form-label">Free Issue Items</label>
+                    <textarea class="form-textarea" placeholder="Any ingredients or packaging supplied by customer?">Shepherd Neame Spitfire Ale - customer will supply directly to Karimix. Estimated 50L per 1000 units. Customer to confirm supply logistics and lead times.</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 6: Commercial -->
+        <div class="form-section" id="section-commercial">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Commercial Requirements</h2>
+                    <p class="section-subtitle">Volume, pricing, and timeline targets</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label required">Target Volume Year 1</label>
+                    <input type="text" class="form-input" value="50,000 units" placeholder="e.g. 50,000 units">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Estimated Monthly Volume</label>
+                    <input type="text" class="form-input" value="4,000 - 5,000 units" placeholder="e.g. 4,000 units">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Production Rhythm</label>
+                    <select class="form-select">
+                        <option>Select rhythm...</option>
+                        <option selected>Monthly</option>
+                        <option>Bi-weekly</option>
+                        <option>Weekly</option>
+                        <option>Quarterly</option>
+                        <option>Seasonal</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Target COGS (per unit)</label>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <span style="color: var(--aps-text-secondary);">£</span>
+                        <input type="text" class="form-input" value="1.85">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Target Food Cost (per unit)</label>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <span style="color: var(--aps-text-secondary);">£</span>
+                        <input type="text" class="form-input" value="0.95">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Target Packaging Cost (per unit)</label>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <span style="color: var(--aps-text-secondary);">£</span>
+                        <input type="text" class="form-input" value="0.55">
+                    </div>
+                </div>
+
+                <div class="form-group form-full">
+                    <label class="form-label">Competitor Benchmark</label>
+                    <textarea class="form-textarea" placeholder="Who are the key competitors and their pricing?">Primary: HP Brown Sauce (£2.50 retail). Heinz BBQ (£2.80). Premium: Stokes BBQ (£4.50), Tracklements (£4.95). Target positioning: Premium craft tier at £4.50-5.00 retail equivalent value.</textarea>
+                </div>
+            </div>
+
+            <h4 style="margin: 24px 0 16px; font-size: 14px; color: var(--aps-text-primary);">Key Milestones</h4>
+            
+            <div class="milestone-list">
+                <div class="milestone-item">
+                    <span class="milestone-name">Brief Finalised</span>
+                    <input type="date" class="milestone-date" value="2026-01-15">
+                    <span class="milestone-status" style="color: var(--aps-semantic-positive);">✓ Complete</span>
+                </div>
+                <div class="milestone-item">
+                    <span class="milestone-name">First Sample Submission</span>
+                    <input type="date" class="milestone-date" value="2026-02-01">
+                    <span class="milestone-status" style="color: var(--aps-semantic-warning);">Pending</span>
+                </div>
+                <div class="milestone-item">
+                    <span class="milestone-name">Sample Approval Target</span>
+                    <input type="date" class="milestone-date" value="2026-03-15">
+                    <span class="milestone-status" style="color: var(--aps-text-tertiary);">—</span>
+                </div>
+                <div class="milestone-item">
+                    <span class="milestone-name">First Production Run</span>
+                    <input type="date" class="milestone-date" value="2026-04-01">
+                    <span class="milestone-status" style="color: var(--aps-text-tertiary);">—</span>
+                </div>
+                <div class="milestone-item">
+                    <span class="milestone-name">Launch Date</span>
+                    <input type="date" class="milestone-date" value="2026-05-01">
+                    <span class="milestone-status" style="color: var(--aps-text-tertiary);">—</span>
+                </div>
+            </div>
+
+            <div class="form-grid form-grid-2" style="margin-top: 24px;">
+                <div class="form-group">
+                    <label class="form-label">Sample Iterations Expected</label>
+                    <select class="form-select">
+                        <option>1-2 iterations</option>
+                        <option selected>2-3 iterations</option>
+                        <option>3-4 iterations</option>
+                        <option>4+ iterations</option>
+                    </select>
+                    <span class="form-hint">Based on customer's typical approval process</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Customer Feedback Turnaround</label>
+                    <select class="form-select">
+                        <option>Within 1 week</option>
+                        <option selected>Within 2 weeks</option>
+                        <option>Within 3 weeks</option>
+                        <option>Within 4 weeks</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 7: Documents -->
+        <div class="form-section" id="section-documents">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Supporting Documents</h2>
+                    <p class="section-subtitle">Upload specifications, artwork, and reference materials</p>
+                </div>
+            </div>
+
+            <div class="form-grid form-grid-2">
+                <div class="form-group">
+                    <label class="form-label">Required Documentation</label>
+                    <div class="checkbox-cards" style="grid-template-columns: 1fr;">
+                        <label class="checkbox-card checked">
+                            <input type="checkbox" checked>
+                            <span class="checkbox-card-label">Product Specification Document</span>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox">
+                            <span class="checkbox-card-label">Artwork / Label Design</span>
+                        </label>
+                        <label class="checkbox-card checked">
+                            <input type="checkbox" checked>
+                            <span class="checkbox-card-label">Nutritional Targets</span>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox">
+                            <span class="checkbox-card-label">Quality Assurance Specification</span>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox">
+                            <span class="checkbox-card-label">Costing Breakdown</span>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox">
+                            <span class="checkbox-card-label">NDA / Confidentiality Agreement</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Upload Files</label>
+                    <div class="file-upload">
+                        <div class="file-upload-icon">📁</div>
+                        <div class="file-upload-text">Drag files here or click to browse</div>
+                        <div class="file-upload-hint">PDF, DOC, XLS, PNG, JPG up to 25MB</div>
+                    </div>
+                    
+                    <div class="uploaded-files">
+                        <div class="uploaded-file">
+                            <div class="uploaded-file-info">
+                                <span class="uploaded-file-icon">📄</span>
+                                <div>
+                                    <div class="uploaded-file-name">Shepherd_Neame_Brief_v1.pdf</div>
+                                    <div class="uploaded-file-size">2.4 MB</div>
+                                </div>
+                            </div>
+                            <span class="uploaded-file-remove">×</span>
+                        </div>
+                        <div class="uploaded-file">
+                            <div class="uploaded-file-info">
+                                <span class="uploaded-file-icon">🖼️</span>
+                                <div>
+                                    <div class="uploaded-file-name">Label_Concept_Draft.png</div>
+                                    <div class="uploaded-file-size">856 KB</div>
+                                </div>
+                            </div>
+                            <span class="uploaded-file-remove">×</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group form-full" style="margin-top: 24px;">
+                <label class="form-label">Additional Notes / References</label>
+                <textarea class="form-textarea" placeholder="Any other information critical to the project...">Customer has shared mood board and competitor samples separately via email. Reference samples of Stokes BBQ Sauce and Tracklements Sticky BBQ to be couriered to R&D team. Customer prefers fortnightly progress calls during development phase.</textarea>
+            </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+            <div class="progress-indicator">
+                <span>Brief Completion:</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 65%;"></div>
+                </div>
+                <span>65%</span>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn btn-secondary">Save Draft</button>
+                <button class="btn btn-secondary">Send to Customer</button>
+                <button class="btn btn-primary">Submit to R&D →</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Tab switching
+        document.querySelectorAll('.section-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Update active tab
+                document.querySelectorAll('.section-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show corresponding section
+                const tabId = tab.getAttribute('data-tab');
+                document.querySelectorAll('.form-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById('section-' + tabId).classList.add('active');
+            });
+        });
+
+        // Track selection
+        document.querySelectorAll('.track-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.track-option').forEach(o => o.classList.remove('selected'));
+                option.classList.add('selected');
+            });
+        });
+
+        // Checkbox cards
+        document.querySelectorAll('.checkbox-card').forEach(card => {
+            const checkbox = card.querySelector('input[type="checkbox"]');
+            card.addEventListener('click', (e) => {
+                if (e.target !== checkbox) {
+                    checkbox.checked = !checkbox.checked;
+                }
+                card.classList.toggle('checked', checkbox.checked);
+            });
+        });
+    </script>
+</body>
+</html>

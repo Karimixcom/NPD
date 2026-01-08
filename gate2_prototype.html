@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olidor Group - Gate 2 Sample Review</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --aps-shell-header: #354a5f;
+            --aps-brand-highlight: #0a6ed1;
+            --aps-semantic-positive: #107e3e;
+            --aps-semantic-warning: #e9730c;
+            --aps-semantic-negative: #bb0000;
+            --aps-background: #f5f6f7;
+            --aps-border: #e5e5e5;
+            --aps-text-primary: #32363a;
+            --aps-text-secondary: #6a6d70;
+            --aps-text-tertiary: #89919a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--aps-background);
+            color: var(--aps-text-primary);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Shell Header */
+        .shell-header {
+            background: var(--aps-shell-header);
+            padding: 0 24px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .shell-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .shell-logo svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Navigation */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: white;
+            border-bottom: 1px solid var(--aps-border);
+            margin-top: 48px;
+            font-size: 13px;
+        }
+
+        .breadcrumb a {
+            color: var(--aps-brand-highlight);
+            text-decoration: none;
+        }
+
+        .breadcrumb span {
+            color: var(--aps-text-tertiary);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: white;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--aps-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--aps-text-primary);
+            margin-bottom: 4px;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: var(--aps-text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: var(--aps-brand-highlight);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #085cad;
+        }
+
+        .btn-secondary {
+            background: white;
+            border-color: var(--aps-border);
+            color: var(--aps-text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--aps-background);
+        }
+
+        .btn-success {
+            background: var(--aps-semantic-positive);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--aps-semantic-warning);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--aps-semantic-negative);
+            color: white;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            gap: 6px;
+        }
+
+        .status-awaiting {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-submitted {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Summary Card */
+        .summary-card {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--aps-border);
+            padding: 20px;
+            margin-bottom: 24px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+        }
+
+        .summary-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .summary-label {
+            font-size: 12px;
+            color: var(--aps-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--aps-text-primary);
+        }
+
+        /* Progress Steps */
+        .gate-progress {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--aps-border);
+            margin-bottom: 24px;
+        }
+
+        .gate-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            flex: 1;
+            max-width: 180px;
+        }
+
+        .gate-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: calc(50% + 25px);
+            width: calc(100% - 50px);
+            height: 2px;
+            background: var(--aps-border);
+        }
+
+        .gate-step.completed:not(:last-child)::after {
+            background: var(--aps-semantic-positive);
+        }
+
+        .gate-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            border: 2px solid var(--aps-border);
+            background: white;
+            color: var(--aps-text-tertiary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .gate-step.active .gate-circle {
+            border-color: var(--aps-brand-highlight);
+            background: var(--aps-brand-highlight);
+            color: white;
+        }
+
+        .gate-step.completed .gate-circle {
+            border-color: var(--aps-semantic-positive);
+            background: var(--aps-semantic-positive);
+            color: white;
+        }
+
+        .gate-label {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--aps-text-secondary);
+            text-align: center;
+        }
+
+        .gate-step.active .gate-label {
+            color: var(--aps-brand-highlight);
+            font-weight: 500;
+        }
+
+        /* Sample Timeline */
+        .sample-timeline {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--aps-border);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .timeline-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .timeline-items {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .timeline-item {
+            flex: 0 0 200px;
+            border: 2px solid var(--aps-border);
+            border-radius: 10px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .timeline-item:hover {
+            border-color: var(--aps-brand-highlight);
+        }
+
+        .timeline-item.active {
+            border-color: var(--aps-brand-highlight);
+            background: #f0f7ff;
+        }
+
+        .timeline-item.approved {
+            border-color: var(--aps-semantic-positive);
+            background: #e8f5e9;
+        }
+
+        .timeline-item.revision {
+            border-color: var(--aps-semantic-warning);
+            background: #fff8e1;
+        }
+
+        .timeline-item.rejected {
+            border-color: var(--aps-semantic-negative);
+            background: #ffebee;
+        }
+
+        .sample-number {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--aps-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sample-date {
+            font-size: 14px;
+            font-weight: 500;
+            margin: 4px 0;
+        }
+
+        .sample-batch {
+            font-size: 12px;
+            color: var(--aps-text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .sample-status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .sample-status.awaiting {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .sample-status.approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .sample-status.revision {
+            background: #ffe0b2;
+            color: #e65100;
+        }
+
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--aps-border);
+            padding: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--aps-border);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--aps-text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Form Elements */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .form-full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--aps-text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-label.required::after {
+            content: ' *';
+            color: var(--aps-semantic-negative);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--aps-border);
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.15s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--aps-brand-highlight);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Rating Component */
+        .rating-section {
+            margin-bottom: 24px;
+        }
+
+        .rating-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rating-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .rating-card {
+            background: var(--aps-background);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .rating-card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .rating-icon {
+            font-size: 24px;
+        }
+
+        .rating-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .rating-scale {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .rating-btn {
+            flex: 1;
+            padding: 8px 4px;
+            border: 1px solid var(--aps-border);
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.15s ease;
+        }
+
+        .rating-btn:hover {
+            border-color: var(--aps-brand-highlight);
+        }
+
+        .rating-btn.selected {
+            background: var(--aps-brand-highlight);
+            border-color: var(--aps-brand-highlight);
+            color: white;
+        }
+
+        .rating-btn.poor.selected {
+            background: var(--aps-semantic-negative);
+            border-color: var(--aps-semantic-negative);
+        }
+
+        .rating-btn.fair.selected {
+            background: var(--aps-semantic-warning);
+            border-color: var(--aps-semantic-warning);
+        }
+
+        .rating-btn.good.selected {
+            background: #ffc107;
+            border-color: #ffc107;
+            color: #333;
+        }
+
+        .rating-btn.very-good.selected {
+            background: #8bc34a;
+            border-color: #8bc34a;
+        }
+
+        .rating-btn.excellent.selected {
+            background: var(--aps-semantic-positive);
+            border-color: var(--aps-semantic-positive);
+        }
+
+        .rating-notes {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--aps-border);
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        /* Overall Score */
+        .overall-score {
+            background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+            border: 2px solid var(--aps-border);
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .overall-score-label {
+            font-size: 12px;
+            color: var(--aps-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .overall-score-value {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--aps-brand-highlight);
+        }
+
+        .overall-score-max {
+            font-size: 24px;
+            color: var(--aps-text-tertiary);
+        }
+
+        .overall-score-desc {
+            font-size: 14px;
+            color: var(--aps-text-secondary);
+            margin-top: 8px;
+        }
+
+        /* Decision Section */
+        .decision-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+            border: 2px solid var(--aps-border);
+            border-radius: 8px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .decision-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .decision-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .decision-option {
+            padding: 24px;
+            border: 2px solid var(--aps-border);
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s ease;
+            background: white;
+        }
+
+        .decision-option:hover {
+            transform: translateY(-2px);
+        }
+
+        .decision-option.selected {
+            border-width: 3px;
+        }
+
+        .decision-option.approve.selected {
+            border-color: var(--aps-semantic-positive);
+            background: #e8f5e9;
+        }
+
+        .decision-option.revise.selected {
+            border-color: var(--aps-semantic-warning);
+            background: #fff8e1;
+        }
+
+        .decision-option.reject.selected {
+            border-color: var(--aps-semantic-negative);
+            background: #ffebee;
+        }
+
+        .decision-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .decision-label {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .decision-desc {
+            font-size: 12px;
+            color: var(--aps-text-secondary);
+        }
+
+        /* Revision Notes */
+        .revision-notes {
+            background: #fff8e1;
+            border: 1px solid #ffe0b2;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .revision-notes.visible {
+            display: block;
+        }
+
+        .revision-notes-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #e65100;
+            margin-bottom: 12px;
+        }
+
+        /* Sample Details */
+        .sample-details {
+            background: var(--aps-background);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .sample-details-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .sample-detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sample-detail-label {
+            font-size: 11px;
+            color: var(--aps-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sample-detail-value {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* History Log */
+        .history-log {
+            margin-top: 24px;
+        }
+
+        .history-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .history-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--aps-border);
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .history-icon.submitted {
+            background: #e3f2fd;
+        }
+
+        .history-icon.feedback {
+            background: #fff3e0;
+        }
+
+        .history-icon.approved {
+            background: #e8f5e9;
+        }
+
+        .history-content {
+            flex: 1;
+        }
+
+        .history-text {
+            font-size: 13px;
+        }
+
+        .history-date {
+            font-size: 12px;
+            color: var(--aps-text-tertiary);
+            margin-top: 2px;
+        }
+
+        /* Footer Actions */
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 24px;
+            background: white;
+            border-top: 1px solid var(--aps-border);
+            position: sticky;
+            bottom: 0;
+            margin-top: 24px;
+            border-radius: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            .summary-card {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .rating-grid {
+                grid-template-columns: 1fr;
+            }
+            .decision-options {
+                grid-template-columns: 1fr;
+            }
+            .sample-details-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .summary-card {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Shell Header -->
+    <header class="shell-header">
+        <div class="shell-logo">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span>Olidor Group</span>
+        </div>
+        <div style="color: white; font-size: 13px;">
+            Karimix Manufacturing
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <a href="#">CRM</a>
+        <span>›</span>
+        <a href="#">Product Requests</a>
+        <span>›</span>
+        <a href="#">PRQ-2026-0042</a>
+        <span>›</span>
+        <span>Gate 2 Sample Review</span>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Gate 2: Sample Review & Feedback</h1>
+            <p class="page-subtitle">Evaluate development samples and provide feedback</p>
+        </div>
+        <div class="header-actions">
+            <span class="status-badge status-awaiting">
+                <span>●</span> Awaiting Feedback
+            </span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Summary Card -->
+        <div class="summary-card">
+            <div class="summary-item">
+                <span class="summary-label">Customer</span>
+                <span class="summary-value">Shepherd Neame Ltd</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Project Reference</span>
+                <span class="summary-value">PRQ-2026-0042</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Product Name</span>
+                <span class="summary-value">Kentish Ale BBQ Sauce</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Current Sample</span>
+                <span class="summary-value">Sample 2 of 3</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Target Approval</span>
+                <span class="summary-value">15 Mar 2026</span>
+            </div>
+        </div>
+
+        <!-- Gate Progress -->
+        <div class="gate-progress">
+            <div class="gate-step completed">
+                <div class="gate-circle">✓</div>
+                <span class="gate-label">Lead Capture</span>
+            </div>
+            <div class="gate-step completed">
+                <div class="gate-circle">✓</div>
+                <span class="gate-label">Gate 0<br>Business Case</span>
+            </div>
+            <div class="gate-step completed">
+                <div class="gate-circle">✓</div>
+                <span class="gate-label">Gate 1<br>Product Brief</span>
+            </div>
+            <div class="gate-step active">
+                <div class="gate-circle">2</div>
+                <span class="gate-label">Gate 2<br>Development</span>
+            </div>
+            <div class="gate-step">
+                <div class="gate-circle">3</div>
+                <span class="gate-label">Gate 3<br>Approval</span>
+            </div>
+        </div>
+
+        <!-- Sample Timeline -->
+        <div class="sample-timeline">
+            <div class="timeline-header">
+                <h3 class="timeline-title">📦 Sample Iterations</h3>
+                <button class="btn btn-secondary">+ Request New Sample</button>
+            </div>
+            <div class="timeline-items">
+                <div class="timeline-item revision">
+                    <div class="sample-number">Sample 1</div>
+                    <div class="sample-date">15 Feb 2026</div>
+                    <div class="sample-batch">Batch: KX-260215-01</div>
+                    <span class="sample-status revision">Revision Requested</span>
+                </div>
+                <div class="timeline-item active">
+                    <div class="sample-number">Sample 2</div>
+                    <div class="sample-date">28 Feb 2026</div>
+                    <div class="sample-batch">Batch: KX-260228-01</div>
+                    <span class="sample-status awaiting">Awaiting Feedback</span>
+                </div>
+                <div class="timeline-item" style="opacity: 0.5; border-style: dashed;">
+                    <div class="sample-number">Sample 3</div>
+                    <div class="sample-date">—</div>
+                    <div class="sample-batch">Pending</div>
+                    <span class="sample-status" style="background: #eee; color: #999;">Not Started</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sample Details -->
+        <div class="form-section" style="margin-bottom: 24px;">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Sample 2 Details</h2>
+                    <p class="section-subtitle">Submitted 28 Feb 2026</p>
+                </div>
+                <button class="btn btn-secondary">📄 View Spec Sheet</button>
+            </div>
+
+            <div class="sample-details">
+                <div class="sample-details-grid">
+                    <div class="sample-detail-item">
+                        <span class="sample-detail-label">Batch Number</span>
+                        <span class="sample-detail-value">KX-260228-01</span>
+                    </div>
+                    <div class="sample-detail-item">
+                        <span class="sample-detail-label">Best Before</span>
+                        <span class="sample-detail-value">28 Aug 2027</span>
+                    </div>
+                    <div class="sample-detail-item">
+                        <span class="sample-detail-label">pH</span>
+                        <span class="sample-detail-value">4.05</span>
+                    </div>
+                    <div class="sample-detail-item">
+                        <span class="sample-detail-label">Brix</span>
+                        <span class="sample-detail-value">47.2</span>
+                    </div>
+                    <div class="sample-detail-item">
+                        <span class="sample-detail-label">Viscosity</span>
+                        <span class="sample-detail-value">12,500 cP</span>
+                    </div>
+                    <div class="sample-detail-item">
+                        <span class="sample-detail-label">Net Weight</span>
+                        <span class="sample-detail-value">285g</span>
+                    </div>
+                    <div class="sample-detail-item">
+                        <span class="sample-detail-label">Samples Sent</span>
+                        <span class="sample-detail-value">6 units</span>
+                    </div>
+                    <div class="sample-detail-item">
+                        <span class="sample-detail-label">Courier Ref</span>
+                        <span class="sample-detail-value">DPD-78392847</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: #e3f2fd; border-left: 4px solid var(--aps-brand-highlight); padding: 12px 16px; border-radius: 0 6px 6px 0;">
+                <strong style="color: var(--aps-brand-highlight);">R&D Notes:</strong>
+                <span style="color: var(--aps-text-secondary);"> Increased ale content by 15% per Sample 1 feedback. Reduced sugar by 8%. Adjusted smoke profile using a blend of smoked paprika varieties. Viscosity increased slightly to improve coating.</span>
+            </div>
+        </div>
+
+        <!-- Two Column Layout -->
+        <div class="two-column">
+            <!-- Left Column - Sensory Evaluation -->
+            <div class="form-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Sensory Evaluation</h2>
+                        <p class="section-subtitle">Rate each attribute 1-5</p>
+                    </div>
+                </div>
+
+                <div class="rating-section">
+                    <div class="rating-grid">
+                        <div class="rating-card">
+                            <div class="rating-card-header">
+                                <span class="rating-icon">👁️</span>
+                                <span class="rating-name">Appearance</span>
+                            </div>
+                            <div class="rating-scale">
+                                <button class="rating-btn poor">1</button>
+                                <button class="rating-btn fair">2</button>
+                                <button class="rating-btn good">3</button>
+                                <button class="rating-btn very-good selected">4</button>
+                                <button class="rating-btn excellent">5</button>
+                            </div>
+                            <textarea class="rating-notes" placeholder="Comments on colour, texture, thickness...">Good amber colour. Slight improvement on glossiness vs Sample 1. Onion pieces well distributed.</textarea>
+                        </div>
+
+                        <div class="rating-card">
+                            <div class="rating-card-header">
+                                <span class="rating-icon">👃</span>
+                                <span class="rating-name">Aroma</span>
+                            </div>
+                            <div class="rating-scale">
+                                <button class="rating-btn poor">1</button>
+                                <button class="rating-btn fair">2</button>
+                                <button class="rating-btn good">3</button>
+                                <button class="rating-btn very-good">4</button>
+                                <button class="rating-btn excellent selected">5</button>
+                            </div>
+                            <textarea class="rating-notes" placeholder="Comments on aromatics...">Excellent! The ale notes are now much more prominent. Beautiful smoky, malty aroma on opening.</textarea>
+                        </div>
+
+                        <div class="rating-card">
+                            <div class="rating-card-header">
+                                <span class="rating-icon">👅</span>
+                                <span class="rating-name">Flavour</span>
+                            </div>
+                            <div class="rating-scale">
+                                <button class="rating-btn poor">1</button>
+                                <button class="rating-btn fair">2</button>
+                                <button class="rating-btn good">3</button>
+                                <button class="rating-btn very-good selected">4</button>
+                                <button class="rating-btn excellent">5</button>
+                            </div>
+                            <textarea class="rating-notes" placeholder="Comments on taste profile...">Much improved ale depth. Sugar reduction working well. Would like slightly more mustard heat in finish.</textarea>
+                        </div>
+
+                        <div class="rating-card">
+                            <div class="rating-card-header">
+                                <span class="rating-icon">🤲</span>
+                                <span class="rating-name">Texture</span>
+                            </div>
+                            <div class="rating-scale">
+                                <button class="rating-btn poor">1</button>
+                                <button class="rating-btn fair">2</button>
+                                <button class="rating-btn good selected">3</button>
+                                <button class="rating-btn very-good">4</button>
+                                <button class="rating-btn excellent">5</button>
+                            </div>
+                            <textarea class="rating-notes" placeholder="Comments on mouthfeel, viscosity...">Slightly thicker than ideal - borderline gloopy. Would prefer it to flow a bit more freely from bottle.</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overall Score -->
+                <div class="overall-score">
+                    <div class="overall-score-label">Overall Score</div>
+                    <div>
+                        <span class="overall-score-value">16</span>
+                        <span class="overall-score-max">/ 20</span>
+                    </div>
+                    <div class="overall-score-desc">Very Good - Minor adjustments needed</div>
+                </div>
+            </div>
+
+            <!-- Right Column - Comments & Decision -->
+            <div>
+                <div class="form-section" style="margin-bottom: 24px;">
+                    <div class="section-header">
+                        <h2 class="section-title">Detailed Feedback</h2>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label class="form-label">Overall Comments</label>
+                        <textarea class="form-textarea" style="min-height: 120px;">Significant improvement from Sample 1. The increased ale content has really brought out the character we were looking for. 
+
+The reduced sugar level is working well - it tastes more savoury and sophisticated now. The smoke profile is much better balanced.
+
+Two minor points for final iteration:
+1. Viscosity is slightly too thick - would prefer it a touch more pourable
+2. Could we add a little more mustard heat in the finish?
+
+Very close to approval - confident Sample 3 will be final.</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Suggested Changes</label>
+                        <textarea class="form-textarea">1. Reduce viscosity by ~10% (adjust starch/gum levels?)
+2. Increase English mustard by 5-10% for more back-heat
+3. Everything else is on target - do not change</textarea>
+                    </div>
+                </div>
+
+                <!-- Decision Section -->
+                <div class="decision-section">
+                    <h3 class="decision-title">
+                        <span>⚖️</span> Sample Decision
+                    </h3>
+
+                    <div class="decision-options">
+                        <div class="decision-option approve">
+                            <div class="decision-icon">✅</div>
+                            <div class="decision-label">Approve</div>
+                            <div class="decision-desc">Sample meets all requirements</div>
+                        </div>
+                        <div class="decision-option revise selected">
+                            <div class="decision-icon">🔄</div>
+                            <div class="decision-label">Revise</div>
+                            <div class="decision-desc">Minor changes needed</div>
+                        </div>
+                        <div class="decision-option reject">
+                            <div class="decision-icon">❌</div>
+                            <div class="decision-label">Reject</div>
+                            <div class="decision-desc">Significant rework required</div>
+                        </div>
+                    </div>
+
+                    <div class="revision-notes visible">
+                        <div class="revision-notes-title">📝 Revision Requirements</div>
+                        <div class="form-group">
+                            <label class="form-label">Priority Changes for Next Sample</label>
+                            <textarea class="form-textarea">1. Reduce viscosity by approximately 10%
+2. Increase English mustard content by 5-10%</textarea>
+                        </div>
+                        <div class="form-group" style="margin-top: 12px;">
+                            <label class="form-label">Target Date for Next Sample</label>
+                            <input type="date" class="form-input" value="2026-03-10">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Log -->
+                <div class="history-log">
+                    <h4 class="history-title">Activity History</h4>
+                    <div class="history-item">
+                        <div class="history-icon submitted">📦</div>
+                        <div class="history-content">
+                            <div class="history-text"><strong>Sample 2</strong> submitted by R&D Team</div>
+                            <div class="history-date">28 Feb 2026, 14:32</div>
+                        </div>
+                    </div>
+                    <div class="history-item">
+                        <div class="history-icon feedback">💬</div>
+                        <div class="history-content">
+                            <div class="history-text"><strong>Sample 1</strong> feedback received - Revision requested</div>
+                            <div class="history-date">20 Feb 2026, 09:15</div>
+                        </div>
+                    </div>
+                    <div class="history-item">
+                        <div class="history-icon submitted">📦</div>
+                        <div class="history-content">
+                            <div class="history-text"><strong>Sample 1</strong> submitted by R&D Team</div>
+                            <div class="history-date">15 Feb 2026, 11:20</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="form-actions">
+            <div>
+                <button class="btn btn-secondary">Save Draft</button>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn btn-secondary">📧 Email R&D Team</button>
+                <button class="btn btn-primary">Submit Feedback →</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Rating button selection
+        document.querySelectorAll('.rating-scale').forEach(scale => {
+            scale.querySelectorAll('.rating-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    scale.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    updateOverallScore();
+                });
+            });
+        });
+
+        // Decision option selection
+        document.querySelectorAll('.decision-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.decision-option').forEach(o => o.classList.remove('selected'));
+                option.classList.add('selected');
+                
+                // Show/hide revision notes
+                const revisionNotes = document.querySelector('.revision-notes');
+                if (option.classList.contains('revise')) {
+                    revisionNotes.classList.add('visible');
+                } else {
+                    revisionNotes.classList.remove('visible');
+                }
+            });
+        });
+
+        // Timeline item selection
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            item.addEventListener('click', () => {
+                if (!item.style.opacity) {
+                    document.querySelectorAll('.timeline-item').forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Calculate overall score
+        function updateOverallScore() {
+            let total = 0;
+            document.querySelectorAll('.rating-scale').forEach(scale => {
+                const selected = scale.querySelector('.rating-btn.selected');
+                if (selected) {
+                    total += parseInt(selected.textContent);
+                }
+            });
+            document.querySelector('.overall-score-value').textContent = total;
+            
+            // Update description
+            const desc = document.querySelector('.overall-score-desc');
+            if (total >= 18) {
+                desc.textContent = 'Excellent - Ready for approval';
+            } else if (total >= 14) {
+                desc.textContent = 'Very Good - Minor adjustments needed';
+            } else if (total >= 10) {
+                desc.textContent = 'Good - Some improvements required';
+            } else {
+                desc.textContent = 'Needs Work - Significant changes needed';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APS - Gate 0 Business Assessment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --aps-shell-header: #354a5f;
+            --aps-shell-navigation: #2c3e50;
+            --aps-brand-highlight: #0a6ed1;
+            --aps-semantic-positive: #107e3e;
+            --aps-semantic-warning: #e9730c;
+            --aps-semantic-negative: #bb0000;
+            --aps-semantic-info: #0854a0;
+            --aps-tile-background: #ffffff;
+            --aps-background: #f5f6f7;
+            --aps-border: #e5e5e5;
+            --aps-text-primary: #32363a;
+            --aps-text-secondary: #6a6d70;
+            --aps-text-tertiary: #89919a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--aps-background);
+            color: var(--aps-text-primary);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Shell Header */
+        .shell-header {
+            background: var(--aps-shell-header);
+            padding: 0 24px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .shell-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .shell-logo svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Navigation */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: white;
+            border-bottom: 1px solid var(--aps-border);
+            margin-top: 48px;
+            font-size: 13px;
+        }
+
+        .breadcrumb a {
+            color: var(--aps-brand-highlight);
+            text-decoration: none;
+        }
+
+        .breadcrumb span {
+            color: var(--aps-text-tertiary);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: white;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--aps-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--aps-text-primary);
+            margin-bottom: 4px;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: var(--aps-text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: var(--aps-brand-highlight);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #085cad;
+        }
+
+        .btn-secondary {
+            background: white;
+            border-color: var(--aps-border);
+            color: var(--aps-text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--aps-background);
+        }
+
+        .btn-approve {
+            background: var(--aps-semantic-positive);
+            color: white;
+        }
+
+        .btn-reject {
+            background: var(--aps-semantic-negative);
+            color: white;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            gap: 6px;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-declined {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Customer Summary Card */
+        .summary-card {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--aps-border);
+            padding: 20px;
+            margin-bottom: 24px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .summary-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .summary-label {
+            font-size: 12px;
+            color: var(--aps-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--aps-text-primary);
+        }
+
+        /* Progress Steps */
+        .gate-progress {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--aps-border);
+            margin-bottom: 24px;
+            gap: 0;
+        }
+
+        .gate-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            flex: 1;
+            max-width: 180px;
+        }
+
+        .gate-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: calc(50% + 25px);
+            width: calc(100% - 50px);
+            height: 2px;
+            background: var(--aps-border);
+        }
+
+        .gate-step.completed:not(:last-child)::after {
+            background: var(--aps-semantic-positive);
+        }
+
+        .gate-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            border: 2px solid var(--aps-border);
+            background: white;
+            color: var(--aps-text-tertiary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .gate-step.active .gate-circle {
+            border-color: var(--aps-brand-highlight);
+            background: var(--aps-brand-highlight);
+            color: white;
+        }
+
+        .gate-step.completed .gate-circle {
+            border-color: var(--aps-semantic-positive);
+            background: var(--aps-semantic-positive);
+            color: white;
+        }
+
+        .gate-label {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--aps-text-secondary);
+            text-align: center;
+        }
+
+        .gate-step.active .gate-label {
+            color: var(--aps-brand-highlight);
+            font-weight: 500;
+        }
+
+        /* Section Tabs */
+        .section-tabs {
+            display: flex;
+            background: white;
+            border: 1px solid var(--aps-border);
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+        }
+
+        .section-tab {
+            padding: 14px 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--aps-text-secondary);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            background: var(--aps-background);
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-tab:hover {
+            color: var(--aps-text-primary);
+        }
+
+        .section-tab.active {
+            background: white;
+            color: var(--aps-brand-highlight);
+            border-bottom-color: var(--aps-brand-highlight);
+        }
+
+        .tab-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .indicator-complete {
+            background: var(--aps-semantic-positive);
+        }
+
+        .indicator-warning {
+            background: var(--aps-semantic-warning);
+        }
+
+        .indicator-pending {
+            background: var(--aps-text-tertiary);
+        }
+
+        /* Form Section */
+        .form-section {
+            background: white;
+            border: 1px solid var(--aps-border);
+            border-radius: 0 0 8px 8px;
+            padding: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--aps-border);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--aps-text-primary);
+        }
+
+        .section-score {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .score-label {
+            color: var(--aps-text-secondary);
+        }
+
+        .score-value {
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 4px;
+        }
+
+        .score-high {
+            background: #d4edda;
+            color: var(--aps-semantic-positive);
+        }
+
+        .score-medium {
+            background: #fff3cd;
+            color: var(--aps-semantic-warning);
+        }
+
+        .score-low {
+            background: #f8d7da;
+            color: var(--aps-semantic-negative);
+        }
+
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .form-grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .form-full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--aps-text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-label.required::after {
+            content: ' *';
+            color: var(--aps-semantic-negative);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--aps-border);
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.15s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--aps-brand-highlight);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Radio/Checkbox Group */
+        .option-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .option-item input[type="radio"],
+        .option-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--aps-brand-highlight);
+        }
+
+        /* Toggle Switch */
+        .toggle-group {
+            display: flex;
+            gap: 24px;
+        }
+
+        .toggle-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: var(--aps-background);
+            border-radius: 6px;
+            flex: 1;
+        }
+
+        .toggle-label {
+            font-size: 13px;
+            color: var(--aps-text-primary);
+        }
+
+        .toggle-switch {
+            width: 44px;
+            height: 24px;
+            background: var(--aps-border);
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .toggle-switch.active {
+            background: var(--aps-semantic-positive);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.2s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(20px);
+        }
+
+        /* Risk Assessment Cards */
+        .risk-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .risk-card {
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--aps-border);
+            text-align: center;
+        }
+
+        .risk-card.low {
+            background: #d4edda;
+            border-color: #c3e6cb;
+        }
+
+        .risk-card.medium {
+            background: #fff3cd;
+            border-color: #ffeeba;
+        }
+
+        .risk-card.high {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        .risk-card-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .risk-card.low .risk-card-title {
+            color: var(--aps-semantic-positive);
+        }
+
+        .risk-card.medium .risk-card-title {
+            color: var(--aps-semantic-warning);
+        }
+
+        .risk-card.high .risk-card-title {
+            color: var(--aps-semantic-negative);
+        }
+
+        .risk-card-value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .risk-card-label {
+            font-size: 11px;
+            color: var(--aps-text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Rating Scale */
+        .rating-scale {
+            display: flex;
+            gap: 8px;
+        }
+
+        .rating-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--aps-border);
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.15s ease;
+        }
+
+        .rating-btn:hover {
+            border-color: var(--aps-brand-highlight);
+        }
+
+        .rating-btn.selected {
+            background: var(--aps-brand-highlight);
+            border-color: var(--aps-brand-highlight);
+            color: white;
+        }
+
+        /* Decision Section */
+        .decision-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+            border: 2px solid var(--aps-border);
+            border-radius: 8px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .decision-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .decision-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .decision-option {
+            padding: 20px;
+            border: 2px solid var(--aps-border);
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s ease;
+            background: white;
+        }
+
+        .decision-option:hover {
+            border-color: var(--aps-brand-highlight);
+        }
+
+        .decision-option.selected {
+            border-color: var(--aps-brand-highlight);
+            background: #e8f4fd;
+        }
+
+        .decision-option.approved.selected {
+            border-color: var(--aps-semantic-positive);
+            background: #d4edda;
+        }
+
+        .decision-option.declined.selected {
+            border-color: var(--aps-semantic-negative);
+            background: #f8d7da;
+        }
+
+        .decision-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .decision-label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Approval Section */
+        .approval-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--aps-border);
+        }
+
+        .approval-item {
+            padding: 16px;
+            background: var(--aps-background);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .approval-role {
+            font-size: 12px;
+            color: var(--aps-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .approval-name {
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .approval-date {
+            font-size: 12px;
+            color: var(--aps-text-secondary);
+        }
+
+        .approval-pending {
+            color: var(--aps-semantic-warning);
+            font-style: italic;
+        }
+
+        /* Footer Actions */
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 24px;
+            background: white;
+            border-top: 1px solid var(--aps-border);
+            position: sticky;
+            bottom: 0;
+            margin-top: 24px;
+            border-radius: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .summary-card {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .risk-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .decision-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .approval-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .summary-card {
+                grid-template-columns: 1fr;
+            }
+            .gate-progress {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .gate-step:not(:last-child)::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Shell Header -->
+    <header class="shell-header">
+        <div class="shell-logo">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span>Olidor Group</span>
+        </div>
+        <div style="color: white; font-size: 13px;">
+            Karimix Manufacturing
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <a href="#">CRM</a>
+        <span>›</span>
+        <a href="#">Leads</a>
+        <span>›</span>
+        <span>Gate 0 Assessment</span>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Gate 0: Business Assessment</h1>
+            <p class="page-subtitle">Assess business viability before committing resources</p>
+        </div>
+        <div class="header-actions">
+            <span class="status-badge status-pending">
+                <span>●</span> Pending Approval
+            </span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Customer Summary -->
+        <div class="summary-card">
+            <div class="summary-item">
+                <span class="summary-label">Company</span>
+                <span class="summary-value">Shepherd Neame Ltd</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Contact</span>
+                <span class="summary-value">Simon Howlet</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Request Type</span>
+                <span class="summary-value">New Product Development</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Estimated Value</span>
+                <span class="summary-value">£125,000 / year</span>
+            </div>
+        </div>
+
+        <!-- Gate Progress -->
+        <div class="gate-progress">
+            <div class="gate-step completed">
+                <div class="gate-circle">✓</div>
+                <span class="gate-label">Lead Capture</span>
+            </div>
+            <div class="gate-step active">
+                <div class="gate-circle">0</div>
+                <span class="gate-label">Gate 0<br>Business Case</span>
+            </div>
+            <div class="gate-step">
+                <div class="gate-circle">1</div>
+                <span class="gate-label">Gate 1<br>Product Brief</span>
+            </div>
+            <div class="gate-step">
+                <div class="gate-circle">2</div>
+                <span class="gate-label">Gate 2<br>Development</span>
+            </div>
+            <div class="gate-step">
+                <div class="gate-circle">3</div>
+                <span class="gate-label">Gate 3<br>Approval</span>
+            </div>
+        </div>
+
+        <!-- Section Tabs -->
+        <div class="section-tabs">
+            <div class="section-tab active">
+                <span class="tab-indicator indicator-complete"></span>
+                Customer Profile
+            </div>
+            <div class="section-tab">
+                <span class="tab-indicator indicator-warning"></span>
+                Financial Assessment
+            </div>
+            <div class="section-tab">
+                <span class="tab-indicator indicator-complete"></span>
+                Capability Fit
+            </div>
+            <div class="section-tab">
+                <span class="tab-indicator indicator-pending"></span>
+                Risk Assessment
+            </div>
+            <div class="section-tab">
+                <span class="tab-indicator indicator-pending"></span>
+                Decision
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-section">
+            <div class="section-header">
+                <h2 class="section-title">A. Customer Profile & Strategic Fit</h2>
+                <div class="section-score">
+                    <span class="score-label">Section Score:</span>
+                    <span class="score-value score-high">8/10</span>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label required">Customer Type</label>
+                    <div class="option-group">
+                        <label class="option-item">
+                            <input type="radio" name="customer_type" checked>
+                            <span>New Customer</span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="customer_type">
+                            <span>Existing</span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="customer_type">
+                            <span>Returning</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Industry Segment</label>
+                    <select class="form-select">
+                        <option>Select segment...</option>
+                        <option selected>Foodservice / Hospitality</option>
+                        <option>Retail (Own Label)</option>
+                        <option>Industrial / B2B Ingredient</option>
+                        <option>Food Manufacturer</option>
+                        <option>Export / International</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Strategic Alignment Score</label>
+                    <div class="rating-scale">
+                        <button class="rating-btn">1</button>
+                        <button class="rating-btn">2</button>
+                        <button class="rating-btn">3</button>
+                        <button class="rating-btn selected">4</button>
+                        <button class="rating-btn">5</button>
+                    </div>
+                </div>
+
+                <div class="form-group form-full">
+                    <label class="form-label">Verification Checks</label>
+                    <div class="toggle-group">
+                        <div class="toggle-item">
+                            <span class="toggle-label">Companies House Verified</span>
+                            <div class="toggle-switch active"></div>
+                        </div>
+                        <div class="toggle-item">
+                            <span class="toggle-label">Website Reviewed</span>
+                            <div class="toggle-switch active"></div>
+                        </div>
+                        <div class="toggle-item">
+                            <span class="toggle-label">Credit Check Completed</span>
+                            <div class="toggle-switch"></div>
+                        </div>
+                        <div class="toggle-item">
+                            <span class="toggle-label">References Obtained</span>
+                            <div class="toggle-switch"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Trading History</label>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="number" class="form-input" style="width: 80px;" value="135">
+                        <span style="color: var(--aps-text-secondary);">years</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Credit Score/Rating</label>
+                    <input type="text" class="form-input" placeholder="e.g. A1, BBB+">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Recommended Credit Limit</label>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <span style="color: var(--aps-text-secondary);">£</span>
+                        <input type="text" class="form-input" value="50,000">
+                    </div>
+                </div>
+
+                <div class="form-group form-full">
+                    <label class="form-label">Reputation Notes</label>
+                    <textarea class="form-textarea" placeholder="Any notes on industry reputation, references, or concerns...">Britain's oldest brewer, family-owned since 1698. Strong reputation in the hospitality sector. Publicly traded on LSE (SHEP). Excellent payment history with other suppliers per trade references.</textarea>
+                </div>
+            </div>
+
+            <!-- Risk Assessment Cards -->
+            <div class="risk-cards">
+                <div class="risk-card low">
+                    <div class="risk-card-title">Credit Risk</div>
+                    <div class="risk-card-value">LOW</div>
+                    <div class="risk-card-label">135 years trading</div>
+                </div>
+                <div class="risk-card low">
+                    <div class="risk-card-title">Technical Risk</div>
+                    <div class="risk-card-value">LOW</div>
+                    <div class="risk-card-label">Standard capability</div>
+                </div>
+                <div class="risk-card medium">
+                    <div class="risk-card-title">Concentration Risk</div>
+                    <div class="risk-card-value">MED</div>
+                    <div class="risk-card-label">7% of capacity</div>
+                </div>
+                <div class="risk-card low">
+                    <div class="risk-card-title">Overall Risk</div>
+                    <div class="risk-card-value">LOW</div>
+                    <div class="risk-card-label">Proceed recommended</div>
+                </div>
+            </div>
+
+            <!-- Decision Section -->
+            <div class="decision-section">
+                <h3 class="decision-title">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                    Gate 0 Decision
+                </h3>
+
+                <div class="decision-options">
+                    <div class="decision-option approved selected">
+                        <div class="decision-icon">✓</div>
+                        <div class="decision-label">Approved</div>
+                        <div style="font-size: 12px; color: var(--aps-text-secondary); margin-top: 4px;">Proceed to Gate 1</div>
+                    </div>
+                    <div class="decision-option">
+                        <div class="decision-icon">⚡</div>
+                        <div class="decision-label">Conditional</div>
+                        <div style="font-size: 12px; color: var(--aps-text-secondary); margin-top: 4px;">Proceed with conditions</div>
+                    </div>
+                    <div class="decision-option">
+                        <div class="decision-icon">⏸</div>
+                        <div class="decision-label">Hold</div>
+                        <div style="font-size: 12px; color: var(--aps-text-secondary); margin-top: 4px;">More info required</div>
+                    </div>
+                    <div class="decision-option declined">
+                        <div class="decision-icon">✕</div>
+                        <div class="decision-label">Declined</div>
+                        <div style="font-size: 12px; color: var(--aps-text-secondary); margin-top: 4px;">Not proceeding</div>
+                    </div>
+                </div>
+
+                <div class="form-grid form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Opportunity Summary</label>
+                        <textarea class="form-textarea">Established brewery seeking sauce development for pub chain condiments. Strong brand alignment with artisan food positioning. Low technical complexity, standard pack formats.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Key Risks / Concerns</label>
+                        <textarea class="form-textarea">Seasonal volume fluctuations expected. Need to confirm minimum order quantities align with their demand. Credit check still pending completion.</textarea>
+                    </div>
+                </div>
+
+                <!-- Approval Sign-offs -->
+                <div class="approval-grid">
+                    <div class="approval-item">
+                        <div class="approval-role">Sales Manager</div>
+                        <div class="approval-name">Mark Thompson</div>
+                        <div class="approval-date">07 Jan 2026</div>
+                    </div>
+                    <div class="approval-item">
+                        <div class="approval-role">Operations Manager</div>
+                        <div class="approval-name">Sarah Chen</div>
+                        <div class="approval-date">07 Jan 2026</div>
+                    </div>
+                    <div class="approval-item">
+                        <div class="approval-role">Finance</div>
+                        <div class="approval-name approval-pending">Awaiting...</div>
+                        <div class="approval-date">—</div>
+                    </div>
+                    <div class="approval-item">
+                        <div class="approval-role">Managing Director</div>
+                        <div class="approval-name" style="color: var(--aps-text-tertiary);">Not Required</div>
+                        <div class="approval-date" style="font-size: 11px;">&lt;£100k threshold</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+            <div>
+                <button class="btn btn-secondary">Save Draft</button>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn btn-secondary">Request Credit Check</button>
+                <button class="btn btn-primary">Submit for Approval</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Toggle switch functionality
+        document.querySelectorAll('.toggle-switch').forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                toggle.classList.toggle('active');
+            });
+        });
+
+        // Rating buttons
+        document.querySelectorAll('.rating-scale').forEach(scale => {
+            scale.querySelectorAll('.rating-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    scale.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                });
+            });
+        });
+
+        // Decision options
+        document.querySelectorAll('.decision-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.decision-option').forEach(o => o.classList.remove('selected'));
+                option.classList.add('selected');
+            });
+        });
+
+        // Tab switching
+        document.querySelectorAll('.section-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.section-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

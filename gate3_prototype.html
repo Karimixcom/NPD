@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olidor Group - Gate 3 Final Approval</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --aps-shell-header: #354a5f;
+            --aps-brand-highlight: #0a6ed1;
+            --aps-semantic-positive: #107e3e;
+            --aps-semantic-warning: #e9730c;
+            --aps-semantic-negative: #bb0000;
+            --aps-background: #f5f6f7;
+            --aps-border: #e5e5e5;
+            --aps-text-primary: #32363a;
+            --aps-text-secondary: #6a6d70;
+            --aps-text-tertiary: #89919a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--aps-background);
+            color: var(--aps-text-primary);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Shell Header */
+        .shell-header {
+            background: var(--aps-shell-header);
+            padding: 0 24px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .shell-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .shell-logo svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Navigation */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: white;
+            border-bottom: 1px solid var(--aps-border);
+            margin-top: 48px;
+            font-size: 13px;
+        }
+
+        .breadcrumb a {
+            color: var(--aps-brand-highlight);
+            text-decoration: none;
+        }
+
+        .breadcrumb span {
+            color: var(--aps-text-tertiary);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: white;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--aps-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--aps-text-primary);
+            margin-bottom: 4px;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: var(--aps-text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: var(--aps-brand-highlight);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #085cad;
+        }
+
+        .btn-secondary {
+            background: white;
+            border-color: var(--aps-border);
+            color: var(--aps-text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--aps-background);
+        }
+
+        .btn-success {
+            background: var(--aps-semantic-positive);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #0d6831;
+        }
+
+        .btn-lg {
+            padding: 12px 24px;
+            font-size: 15px;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            gap: 6px;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Summary Card */
+        .summary-card {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--aps-border);
+            padding: 20px;
+            margin-bottom: 24px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+        }
+
+        .summary-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .summary-label {
+            font-size: 12px;
+            color: var(--aps-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--aps-text-primary);
+        }
+
+        /* Progress Steps */
+        .gate-progress {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--aps-border);
+            margin-bottom: 24px;
+        }
+
+        .gate-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            flex: 1;
+            max-width: 180px;
+        }
+
+        .gate-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: calc(50% + 25px);
+            width: calc(100% - 50px);
+            height: 2px;
+            background: var(--aps-border);
+        }
+
+        .gate-step.completed:not(:last-child)::after {
+            background: var(--aps-semantic-positive);
+        }
+
+        .gate-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            border: 2px solid var(--aps-border);
+            background: white;
+            color: var(--aps-text-tertiary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .gate-step.active .gate-circle {
+            border-color: var(--aps-brand-highlight);
+            background: var(--aps-brand-highlight);
+            color: white;
+        }
+
+        .gate-step.completed .gate-circle {
+            border-color: var(--aps-semantic-positive);
+            background: var(--aps-semantic-positive);
+            color: white;
+        }
+
+        .gate-label {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--aps-text-secondary);
+            text-align: center;
+        }
+
+        .gate-step.active .gate-label {
+            color: var(--aps-brand-highlight);
+            font-weight: 500;
+        }
+
+        /* Success Banner */
+        .success-banner {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border: 2px solid var(--aps-semantic-positive);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--aps-semantic-positive);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .success-content h3 {
+            font-size: 18px;
+            color: var(--aps-semantic-positive);
+            margin-bottom: 4px;
+        }
+
+        .success-content p {
+            color: var(--aps-text-secondary);
+            font-size: 14px;
+        }
+
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .three-column {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--aps-border);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--aps-border);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--aps-text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Approved Sample Card */
+        .approved-sample {
+            background: #f8fdf9;
+            border: 2px solid var(--aps-semantic-positive);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .approved-sample-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .approved-sample-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--aps-semantic-positive);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .approved-sample-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .approved-sample-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .approved-sample-label {
+            font-size: 11px;
+            color: var(--aps-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .approved-sample-value {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Lab Analysis Table */
+        .lab-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .lab-table th,
+        .lab-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--aps-border);
+        }
+
+        .lab-table th {
+            background: var(--aps-background);
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--aps-text-secondary);
+        }
+
+        .lab-table td {
+            font-size: 14px;
+        }
+
+        .lab-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .lab-status.pass {
+            color: var(--aps-semantic-positive);
+        }
+
+        .lab-status.warning {
+            color: var(--aps-semantic-warning);
+        }
+
+        .lab-status.fail {
+            color: var(--aps-semantic-negative);
+        }
+
+        /* Document Checklist */
+        .checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--aps-background);
+            border-radius: 8px;
+            transition: all 0.15s ease;
+        }
+
+        .checklist-item.complete {
+            background: #e8f5e9;
+        }
+
+        .checklist-item.pending {
+            background: #fff8e1;
+        }
+
+        .checklist-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--aps-border);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .checklist-item.complete .checklist-checkbox {
+            background: var(--aps-semantic-positive);
+            border-color: var(--aps-semantic-positive);
+            color: white;
+        }
+
+        .checklist-item.pending .checklist-checkbox {
+            background: var(--aps-semantic-warning);
+            border-color: var(--aps-semantic-warning);
+            color: white;
+        }
+
+        .checklist-content {
+            flex: 1;
+        }
+
+        .checklist-title {
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .checklist-meta {
+            font-size: 12px;
+            color: var(--aps-text-tertiary);
+        }
+
+        .checklist-action {
+            font-size: 12px;
+            color: var(--aps-brand-highlight);
+            cursor: pointer;
+        }
+
+        /* Approval Section */
+        .approval-section {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e3f2fd 100%);
+            border: 2px solid var(--aps-brand-highlight);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .approval-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--aps-brand-highlight);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .approval-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .approval-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid var(--aps-border);
+            transition: all 0.2s ease;
+        }
+
+        .approval-card.signed {
+            border-color: var(--aps-semantic-positive);
+            background: #f8fdf9;
+        }
+
+        .approval-card.current {
+            border-color: var(--aps-brand-highlight);
+            box-shadow: 0 4px 12px rgba(10, 110, 209, 0.15);
+        }
+
+        .approval-role {
+            font-size: 11px;
+            color: var(--aps-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .approval-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .approval-date {
+            font-size: 12px;
+            color: var(--aps-text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .approval-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .approval-status.signed {
+            background: #d4edda;
+            color: var(--aps-semantic-positive);
+        }
+
+        .approval-status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .approval-status.awaiting {
+            background: #e9ecef;
+            color: var(--aps-text-tertiary);
+        }
+
+        /* Signature Pad */
+        .signature-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--aps-border);
+        }
+
+        .signature-pad {
+            border: 2px dashed var(--aps-border);
+            border-radius: 8px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #fafafa;
+        }
+
+        .signature-pad:hover {
+            border-color: var(--aps-brand-highlight);
+            background: #f0f7ff;
+        }
+
+        .signature-placeholder {
+            text-align: center;
+            color: var(--aps-text-tertiary);
+        }
+
+        .signature-placeholder-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .signature-placeholder-text {
+            font-size: 13px;
+        }
+
+        /* Commercial Terms */
+        .terms-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .terms-card {
+            background: var(--aps-background);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .terms-label {
+            font-size: 11px;
+            color: var(--aps-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .terms-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--aps-text-primary);
+        }
+
+        .terms-note {
+            font-size: 11px;
+            color: var(--aps-text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Production Ready Banner */
+        .production-ready {
+            background: linear-gradient(135deg, #1a5f2a 0%, #2e7d32 100%);
+            border-radius: 12px;
+            padding: 32px;
+            color: white;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .production-ready-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .production-ready-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .production-ready-text {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .production-ready .btn {
+            background: white;
+            color: var(--aps-semantic-positive);
+            font-weight: 600;
+        }
+
+        /* Form Elements */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--aps-text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--aps-border);
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--aps-brand-highlight);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Checkbox Agreement */
+        .agreement-box {
+            background: #fffef5;
+            border: 1px solid #ffe082;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .agreement-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .agreement-checkbox input {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: var(--aps-brand-highlight);
+        }
+
+        .agreement-text {
+            font-size: 13px;
+            color: var(--aps-text-primary);
+        }
+
+        /* Footer Actions */
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 24px;
+            background: white;
+            border-top: 1px solid var(--aps-border);
+            position: sticky;
+            bottom: 0;
+            margin-top: 24px;
+            border-radius: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .two-column,
+            .three-column {
+                grid-template-columns: 1fr;
+            }
+            .approval-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .terms-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .summary-card {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .approved-sample-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .approval-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Shell Header -->
+    <header class="shell-header">
+        <div class="shell-logo">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span>Olidor Group</span>
+        </div>
+        <div style="color: white; font-size: 13px;">
+            Karimix Manufacturing
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <a href="#">CRM</a>
+        <span>›</span>
+        <a href="#">Product Requests</a>
+        <span>›</span>
+        <a href="#">PRQ-2026-0042</a>
+        <span>›</span>
+        <span>Gate 3 Final Approval</span>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Gate 3: Final Product Approval</h1>
+            <p class="page-subtitle">Complete sign-off for production release</p>
+        </div>
+        <div class="header-actions">
+            <span class="status-badge status-pending">
+                <span>●</span> Pending Final Approval
+            </span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Summary Card -->
+        <div class="summary-card">
+            <div class="summary-item">
+                <span class="summary-label">Customer</span>
+                <span class="summary-value">Shepherd Neame Ltd</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Project Reference</span>
+                <span class="summary-value">PRQ-2026-0042</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Product Name</span>
+                <span class="summary-value">Kentish Ale BBQ Sauce</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Final Sample</span>
+                <span class="summary-value">Sample 3 ✓</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Target Production</span>
+                <span class="summary-value">01 Apr 2026</span>
+            </div>
+        </div>
+
+        <!-- Gate Progress -->
+        <div class="gate-progress">
+            <div class="gate-step completed">
+                <div class="gate-circle">✓</div>
+                <span class="gate-label">Lead Capture</span>
+            </div>
+            <div class="gate-step completed">
+                <div class="gate-circle">✓</div>
+                <span class="gate-label">Gate 0<br>Business Case</span>
+            </div>
+            <div class="gate-step completed">
+                <div class="gate-circle">✓</div>
+                <span class="gate-label">Gate 1<br>Product Brief</span>
+            </div>
+            <div class="gate-step completed">
+                <div class="gate-circle">✓</div>
+                <span class="gate-label">Gate 2<br>Development</span>
+            </div>
+            <div class="gate-step active">
+                <div class="gate-circle">3</div>
+                <span class="gate-label">Gate 3<br>Approval</span>
+            </div>
+        </div>
+
+        <!-- Success Banner -->
+        <div class="success-banner">
+            <div class="success-icon">✓</div>
+            <div class="success-content">
+                <h3>Sample Approved by Customer</h3>
+                <p>Sample 3 was approved on 12 March 2026. All sensory criteria met. Ready for final documentation and sign-off.</p>
+            </div>
+        </div>
+
+        <!-- Approved Sample Details -->
+        <div class="approved-sample">
+            <div class="approved-sample-header">
+                <div class="approved-sample-title">
+                    <span>✅</span> Approved Sample Details
+                </div>
+                <button class="btn btn-secondary">📄 View Full Specification</button>
+            </div>
+            <div class="approved-sample-grid">
+                <div class="approved-sample-item">
+                    <span class="approved-sample-label">Batch Number</span>
+                    <span class="approved-sample-value">KX-260310-01</span>
+                </div>
+                <div class="approved-sample-item">
+                    <span class="approved-sample-label">Production Date</span>
+                    <span class="approved-sample-value">10 Mar 2026</span>
+                </div>
+                <div class="approved-sample-item">
+                    <span class="approved-sample-label">Best Before</span>
+                    <span class="approved-sample-value">10 Sep 2027</span>
+                </div>
+                <div class="approved-sample-item">
+                    <span class="approved-sample-label">Shelf Life</span>
+                    <span class="approved-sample-value">18 months</span>
+                </div>
+                <div class="approved-sample-item">
+                    <span class="approved-sample-label">pH</span>
+                    <span class="approved-sample-value">4.02</span>
+                </div>
+                <div class="approved-sample-item">
+                    <span class="approved-sample-label">Brix</span>
+                    <span class="approved-sample-value">46.8</span>
+                </div>
+                <div class="approved-sample-item">
+                    <span class="approved-sample-label">Viscosity</span>
+                    <span class="approved-sample-value">11,200 cP</span>
+                </div>
+                <div class="approved-sample-item">
+                    <span class="approved-sample-label">Sensory Score</span>
+                    <span class="approved-sample-value">19/20</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Two Column Layout -->
+        <div class="two-column">
+            <!-- Lab Analysis -->
+            <div class="form-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">
+                            <span>🔬</span> Lab Analysis Results
+                        </h2>
+                        <p class="section-subtitle">Certificate: LAB-2026-03412</p>
+                    </div>
+                    <button class="btn btn-secondary">📋 Download Certificate</button>
+                </div>
+
+                <table class="lab-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Specification</th>
+                            <th>Result</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>pH</td>
+                            <td>3.8 - 4.2</td>
+                            <td>4.02</td>
+                            <td><span class="lab-status pass">✓ Pass</span></td>
+                        </tr>
+                        <tr>
+                            <td>Brix</td>
+                            <td>45 - 50</td>
+                            <td>46.8</td>
+                            <td><span class="lab-status pass">✓ Pass</span></td>
+                        </tr>
+                        <tr>
+                            <td>Water Activity (aw)</td>
+                            <td>&lt; 0.85</td>
+                            <td>0.82</td>
+                            <td><span class="lab-status pass">✓ Pass</span></td>
+                        </tr>
+                        <tr>
+                            <td>TVC (cfu/g)</td>
+                            <td>&lt; 1000</td>
+                            <td>&lt; 10</td>
+                            <td><span class="lab-status pass">✓ Pass</span></td>
+                        </tr>
+                        <tr>
+                            <td>Yeast & Mould (cfu/g)</td>
+                            <td>&lt; 100</td>
+                            <td>&lt; 10</td>
+                            <td><span class="lab-status pass">✓ Pass</span></td>
+                        </tr>
+                        <tr>
+                            <td>Coliforms (cfu/g)</td>
+                            <td>&lt; 10</td>
+                            <td>Not Detected</td>
+                            <td><span class="lab-status pass">✓ Pass</span></td>
+                        </tr>
+                        <tr>
+                            <td>E.coli</td>
+                            <td>Not Detected</td>
+                            <td>Not Detected</td>
+                            <td><span class="lab-status pass">✓ Pass</span></td>
+                        </tr>
+                        <tr>
+                            <td>Salmonella /25g</td>
+                            <td>Not Detected</td>
+                            <td>Not Detected</td>
+                            <td><span class="lab-status pass">✓ Pass</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div style="margin-top: 16px; padding: 12px; background: #e8f5e9; border-radius: 6px; display: flex; align-items: center; gap: 10px;">
+                    <span style="color: var(--aps-semantic-positive); font-size: 18px;">✓</span>
+                    <span style="font-size: 13px; color: var(--aps-semantic-positive); font-weight: 500;">All microbiological parameters within specification</span>
+                </div>
+            </div>
+
+            <!-- Document Checklist -->
+            <div class="form-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">
+                            <span>📁</span> Documentation Checklist
+                        </h2>
+                        <p class="section-subtitle">All documents required for production release</p>
+                    </div>
+                </div>
+
+                <div class="checklist">
+                    <div class="checklist-item complete">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-content">
+                            <div class="checklist-title">Product Specification</div>
+                            <div class="checklist-meta">SPEC-KX-2026-0042 v3.0</div>
+                        </div>
+                        <span class="checklist-action">View</span>
+                    </div>
+                    <div class="checklist-item complete">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-content">
+                            <div class="checklist-title">Recipe / Formulation</div>
+                            <div class="checklist-meta">RCP-KX-BBQ-001 v2.1</div>
+                        </div>
+                        <span class="checklist-action">View</span>
+                    </div>
+                    <div class="checklist-item complete">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-content">
+                            <div class="checklist-title">Nutritional Information</div>
+                            <div class="checklist-meta">Calculated & verified</div>
+                        </div>
+                        <span class="checklist-action">View</span>
+                    </div>
+                    <div class="checklist-item complete">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-content">
+                            <div class="checklist-title">Allergen Declaration</div>
+                            <div class="checklist-meta">Contains: Gluten, Mustard</div>
+                        </div>
+                        <span class="checklist-action">View</span>
+                    </div>
+                    <div class="checklist-item complete">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-content">
+                            <div class="checklist-title">Label Artwork</div>
+                            <div class="checklist-meta">Approved by customer 11 Mar 2026</div>
+                        </div>
+                        <span class="checklist-action">View</span>
+                    </div>
+                    <div class="checklist-item complete">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-content">
+                            <div class="checklist-title">Lab Analysis Certificate</div>
+                            <div class="checklist-meta">LAB-2026-03412</div>
+                        </div>
+                        <span class="checklist-action">View</span>
+                    </div>
+                    <div class="checklist-item pending">
+                        <div class="checklist-checkbox">!</div>
+                        <div class="checklist-content">
+                            <div class="checklist-title">Customer Sign-Off Form</div>
+                            <div class="checklist-meta">Awaiting signature</div>
+                        </div>
+                        <span class="checklist-action">Upload</span>
+                    </div>
+                    <div class="checklist-item complete">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-content">
+                            <div class="checklist-title">Commercial Terms Agreement</div>
+                            <div class="checklist-meta">Signed 08 Jan 2026</div>
+                        </div>
+                        <span class="checklist-action">View</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Commercial Terms Summary -->
+        <div class="form-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span>💰</span> Agreed Commercial Terms
+                </h2>
+            </div>
+
+            <div class="terms-grid">
+                <div class="terms-card">
+                    <div class="terms-label">Unit Price (280g)</div>
+                    <div class="terms-value">£1.82</div>
+                    <div class="terms-note">Ex-works, excl. VAT</div>
+                </div>
+                <div class="terms-card">
+                    <div class="terms-label">Unit Price (2.5kg)</div>
+                    <div class="terms-value">£9.45</div>
+                    <div class="terms-note">Ex-works, excl. VAT</div>
+                </div>
+                <div class="terms-card">
+                    <div class="terms-label">MOQ</div>
+                    <div class="terms-value">500 units</div>
+                    <div class="terms-note">Per SKU per order</div>
+                </div>
+                <div class="terms-card">
+                    <div class="terms-label">Lead Time</div>
+                    <div class="terms-value">10 days</div>
+                    <div class="terms-note">From order confirmation</div>
+                </div>
+                <div class="terms-card">
+                    <div class="terms-label">Payment Terms</div>
+                    <div class="terms-value">30 days</div>
+                    <div class="terms-note">Net from invoice</div>
+                </div>
+                <div class="terms-card">
+                    <div class="terms-label">Year 1 Forecast</div>
+                    <div class="terms-value">50,000</div>
+                    <div class="terms-note">Units (non-binding)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Approval Section -->
+        <div class="approval-section">
+            <h3 class="approval-title">
+                <span>✍️</span> Final Approval Sign-Off
+            </h3>
+
+            <div class="approval-grid">
+                <div class="approval-card signed">
+                    <div class="approval-role">Customer - NPD</div>
+                    <div class="approval-name">Simon Howlet</div>
+                    <div class="approval-date">12 Mar 2026</div>
+                    <span class="approval-status signed">✓ Signed</span>
+                </div>
+                <div class="approval-card signed">
+                    <div class="approval-role">Karimix - R&D</div>
+                    <div class="approval-name">Dr. Priya Sharma</div>
+                    <div class="approval-date">12 Mar 2026</div>
+                    <span class="approval-status signed">✓ Signed</span>
+                </div>
+                <div class="approval-card signed">
+                    <div class="approval-role">Karimix - QA</div>
+                    <div class="approval-name">James Wilson</div>
+                    <div class="approval-date">13 Mar 2026</div>
+                    <span class="approval-status signed">✓ Signed</span>
+                </div>
+                <div class="approval-card current">
+                    <div class="approval-role">Karimix - Operations</div>
+                    <div class="approval-name">Sarah Chen</div>
+                    <div class="approval-date">—</div>
+                    <span class="approval-status pending">⏳ Pending</span>
+                </div>
+            </div>
+
+            <!-- Signature Section -->
+            <div class="signature-section">
+                <div class="form-group">
+                    <label class="form-label" style="font-weight: 600;">Operations Manager Approval</label>
+                </div>
+
+                <div class="agreement-box">
+                    <label class="agreement-checkbox">
+                        <input type="checkbox" id="agreement">
+                        <span class="agreement-text">
+                            I confirm that I have reviewed the product specification, lab analysis, and all supporting documentation. 
+                            I approve this product for production release and confirm that Karimix has the capability and capacity 
+                            to manufacture this product to the agreed specification.
+                        </span>
+                    </label>
+                </div>
+
+                <div class="two-column" style="gap: 16px;">
+                    <div class="form-group">
+                        <label class="form-label">Digital Signature</label>
+                        <div class="signature-pad">
+                            <div class="signature-placeholder">
+                                <div class="signature-placeholder-icon">✒️</div>
+                                <div class="signature-placeholder-text">Click to sign</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="form-group">
+                            <label class="form-label">Approval Notes (Optional)</label>
+                            <textarea class="form-textarea" placeholder="Any notes or conditions for production..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Production Ready Banner (shows after all approvals) -->
+        <div class="production-ready" style="display: none;">
+            <div class="production-ready-icon">🏭</div>
+            <div class="production-ready-title">Product Approved for Production!</div>
+            <div class="production-ready-text">
+                All approvals complete. This product is now ready to be scheduled for production.
+            </div>
+            <button class="btn btn-lg">📅 Schedule First Production Run</button>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="form-actions">
+            <div>
+                <button class="btn btn-secondary">📧 Email Customer</button>
+                <button class="btn btn-secondary">📄 Generate Report</button>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn btn-secondary">Save & Close</button>
+                <button class="btn btn-success btn-lg" id="approveBtn" disabled>
+                    ✓ Approve for Production
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Enable approve button when checkbox is checked
+        document.getElementById('agreement').addEventListener('change', function() {
+            document.getElementById('approveBtn').disabled = !this.checked;
+        });
+
+        // Signature pad click simulation
+        document.querySelector('.signature-pad').addEventListener('click', function() {
+            this.innerHTML = '<div style="font-family: cursive; font-size: 24px; color: #333;">Sarah Chen</div>';
+            this.style.background = '#fff';
+            this.style.borderStyle = 'solid';
+            this.style.borderColor = 'var(--aps-semantic-positive)';
+        });
+
+        // Approve button action
+        document.getElementById('approveBtn').addEventListener('click', function() {
+            if (!this.disabled) {
+                // Show production ready banner
+                document.querySelector('.production-ready').style.display = 'block';
+                
+                // Update the pending approval card
+                const pendingCard = document.querySelector('.approval-card.current');
+                pendingCard.classList.remove('current');
+                pendingCard.classList.add('signed');
+                pendingCard.querySelector('.approval-date').textContent = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+                pendingCard.querySelector('.approval-status').className = 'approval-status signed';
+                pendingCard.querySelector('.approval-status').innerHTML = '✓ Signed';
+                
+                // Update page status
+                document.querySelector('.status-badge').className = 'status-badge status-approved';
+                document.querySelector('.status-badge').innerHTML = '<span>●</span> Approved';
+                
+                // Update button
+                this.textContent = '✓ Approved';
+                this.disabled = true;
+                this.style.background = '#ccc';
+                
+                // Scroll to production ready banner
+                document.querySelector('.production-ready').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+</html>

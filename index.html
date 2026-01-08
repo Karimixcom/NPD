@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olidor Group - CRM NPD Module Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --aps-shell-header: #354a5f;
+            --aps-brand-highlight: #0a6ed1;
+            --aps-semantic-positive: #107e3e;
+            --aps-semantic-warning: #e9730c;
+            --aps-semantic-negative: #bb0000;
+            --aps-background: #f5f6f7;
+            --aps-border: #e5e5e5;
+            --aps-text-primary: #32363a;
+            --aps-text-secondary: #6a6d70;
+            --aps-text-tertiary: #89919a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--aps-background);
+            color: var(--aps-text-primary);
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* Shell Header */
+        .shell-header {
+            background: var(--aps-shell-header);
+            padding: 0 24px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .shell-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .shell-logo svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .shell-nav {
+            display: flex;
+            gap: 24px;
+        }
+
+        .shell-nav a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 13px;
+            padding: 14px 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .shell-nav a:hover,
+        .shell-nav a.active {
+            color: white;
+            border-bottom-color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--aps-shell-header) 0%, #2c3e50 100%);
+            color: white;
+            padding: 60px 24px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--aps-text-tertiary);
+            margin-bottom: 16px;
+        }
+
+        /* Process Flow */
+        .process-flow {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 40px;
+            border: 1px solid var(--aps-border);
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 60px;
+            right: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                var(--aps-semantic-positive) 0%, 
+                var(--aps-semantic-positive) 20%,
+                var(--aps-brand-highlight) 20%,
+                var(--aps-brand-highlight) 40%,
+                var(--aps-brand-highlight) 40%,
+                var(--aps-brand-highlight) 60%,
+                var(--aps-brand-highlight) 60%,
+                var(--aps-brand-highlight) 80%,
+                var(--aps-border) 80%
+            );
+            border-radius: 2px;
+        }
+
+        .process-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+
+        .step-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 12px;
+            border: 3px solid var(--aps-border);
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .process-step.complete .step-circle {
+            background: var(--aps-semantic-positive);
+            border-color: var(--aps-semantic-positive);
+        }
+
+        .process-step.active .step-circle {
+            background: var(--aps-brand-highlight);
+            border-color: var(--aps-brand-highlight);
+            box-shadow: 0 4px 12px rgba(10, 110, 209, 0.3);
+        }
+
+        .step-label {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .step-desc {
+            font-size: 11px;
+            color: var(--aps-text-tertiary);
+        }
+
+        /* Gate Cards */
+        .gate-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .gate-card {
+            background: white;
+            border-radius: 12px;
+            border: 2px solid var(--aps-border);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .gate-card:hover {
+            border-color: var(--aps-brand-highlight);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .gate-card-header {
+            padding: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .gate-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .gate-icon.gate0 { background: #fff3e0; }
+        .gate-icon.gate1 { background: #e3f2fd; }
+        .gate-icon.gate2 { background: #f3e5f5; }
+        .gate-icon.gate3 { background: #e8f5e9; }
+
+        .gate-content {
+            flex: 1;
+        }
+
+        .gate-number {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--aps-text-tertiary);
+            margin-bottom: 4px;
+        }
+
+        .gate-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .gate-desc {
+            font-size: 13px;
+            color: var(--aps-text-secondary);
+            line-height: 1.5;
+        }
+
+        .gate-card-footer {
+            background: var(--aps-background);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gate-features {
+            display: flex;
+            gap: 16px;
+        }
+
+        .gate-feature {
+            font-size: 12px;
+            color: var(--aps-text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .gate-feature-icon {
+            font-size: 14px;
+        }
+
+        .gate-cta {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--aps-brand-highlight);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Additional Resources */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 10px;
+            border: 1px solid var(--aps-border);
+            padding: 20px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .resource-card:hover {
+            border-color: var(--aps-brand-highlight);
+            background: #f8fbff;
+        }
+
+        .resource-icon {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .resource-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .resource-desc {
+            font-size: 12px;
+            color: var(--aps-text-secondary);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            border: 1px solid var(--aps-border);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--aps-brand-highlight);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--aps-text-secondary);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--aps-shell-header);
+            color: white;
+            padding: 24px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer-text {
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        .footer-brand {
+            font-weight: 600;
+            opacity: 1;
+        }
+
+        /* Demo Badge */
+        .demo-badge {
+            position: fixed;
+            top: 60px;
+            right: 20px;
+            background: var(--aps-semantic-warning);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(233, 115, 12, 0.3);
+            z-index: 1000;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .gate-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .process-steps {
+                flex-direction: column;
+                gap: 24px;
+            }
+            .process-steps::before {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 28px;
+            }
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Shell Header -->
+    <header class="shell-header">
+        <div class="shell-logo">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span>Olidor Group</span>
+        </div>
+        <nav class="shell-nav">
+            <a href="#" class="active">CRM Demo</a>
+            <a href="npd_process_flow.html">Process Flow</a>
+        </nav>
+    </header>
+
+    <!-- Demo Badge -->
+    <div class="demo-badge">🎯 Interactive Demo</div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">CRM Module Preview</div>
+        <h1>NPD / EPD Product Request System</h1>
+        <p>A complete gate-based workflow for managing new product development from initial enquiry through to production release.</p>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-value">4</div>
+                <div class="stat-label">Gate Stages</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">10</div>
+                <div class="stat-label">Form Types Consolidated</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">100+</div>
+                <div class="stat-label">Data Points Captured</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">∞</div>
+                <div class="stat-label">Sample Iterations</div>
+            </div>
+        </div>
+
+        <!-- Process Flow -->
+        <div class="section-title">Customer Journey</div>
+        <div class="process-flow">
+            <div class="process-steps">
+                <div class="process-step complete">
+                    <div class="step-circle">📧</div>
+                    <div class="step-label">Enquiry</div>
+                    <div class="step-desc">Lead Capture</div>
+                </div>
+                <div class="process-step active">
+                    <div class="step-circle">🔍</div>
+                    <div class="step-label">Gate 0</div>
+                    <div class="step-desc">Business Case</div>
+                </div>
+                <div class="process-step active">
+                    <div class="step-circle">📝</div>
+                    <div class="step-label">Gate 1</div>
+                    <div class="step-desc">Product Brief</div>
+                </div>
+                <div class="process-step active">
+                    <div class="step-circle">🧪</div>
+                    <div class="step-label">Gate 2</div>
+                    <div class="step-desc">Development</div>
+                </div>
+                <div class="process-step">
+                    <div class="step-circle">✅</div>
+                    <div class="step-label">Gate 3</div>
+                    <div class="step-desc">Approval</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gate Cards -->
+        <div class="section-title">Gate Prototypes</div>
+        <div class="gate-grid">
+            <!-- Gate 0 -->
+            <a href="gate0_prototype.html" class="gate-card">
+                <div class="gate-card-header">
+                    <div class="gate-icon gate0">🔍</div>
+                    <div class="gate-content">
+                        <div class="gate-number">Gate 0</div>
+                        <div class="gate-title">Business Assessment</div>
+                        <div class="gate-desc">Evaluate whether to pursue an opportunity. Assess customer fit, credit risk, capability, and commercial viability before committing resources.</div>
+                    </div>
+                </div>
+                <div class="gate-card-footer">
+                    <div class="gate-features">
+                        <span class="gate-feature"><span class="gate-feature-icon">📊</span> Risk Scoring</span>
+                        <span class="gate-feature"><span class="gate-feature-icon">✍️</span> Multi-Approver</span>
+                    </div>
+                    <span class="gate-cta">View Demo →</span>
+                </div>
+            </a>
+
+            <!-- Gate 1 -->
+            <a href="gate1_prototype.html" class="gate-card">
+                <div class="gate-card-header">
+                    <div class="gate-icon gate1">📝</div>
+                    <div class="gate-content">
+                        <div class="gate-number">Gate 1</div>
+                        <div class="gate-title">Product Development Brief</div>
+                        <div class="gate-desc">Comprehensive product briefing including specifications, sensory targets, packaging requirements, and commercial terms.</div>
+                    </div>
+                </div>
+                <div class="gate-card-footer">
+                    <div class="gate-features">
+                        <span class="gate-feature"><span class="gate-feature-icon">🔀</span> 4 Dev Tracks</span>
+                        <span class="gate-feature"><span class="gate-feature-icon">📋</span> 7 Sections</span>
+                    </div>
+                    <span class="gate-cta">View Demo →</span>
+                </div>
+            </a>
+
+            <!-- Gate 2 -->
+            <a href="gate2_prototype.html" class="gate-card">
+                <div class="gate-card-header">
+                    <div class="gate-icon gate2">🧪</div>
+                    <div class="gate-content">
+                        <div class="gate-number">Gate 2</div>
+                        <div class="gate-title">Sample Review & Feedback</div>
+                        <div class="gate-desc">Iterative sample evaluation with sensory scoring, detailed feedback capture, and revision tracking until customer approval.</div>
+                    </div>
+                </div>
+                <div class="gate-card-footer">
+                    <div class="gate-features">
+                        <span class="gate-feature"><span class="gate-feature-icon">⭐</span> Sensory Ratings</span>
+                        <span class="gate-feature"><span class="gate-feature-icon">🔄</span> Iteration Tracking</span>
+                    </div>
+                    <span class="gate-cta">View Demo →</span>
+                </div>
+            </a>
+
+            <!-- Gate 3 -->
+            <a href="gate3_prototype.html" class="gate-card">
+                <div class="gate-card-header">
+                    <div class="gate-icon gate3">✅</div>
+                    <div class="gate-content">
+                        <div class="gate-number">Gate 3</div>
+                        <div class="gate-title">Final Approval & Sign-Off</div>
+                        <div class="gate-desc">Complete production release workflow with lab analysis verification, document checklist, and multi-party digital signatures.</div>
+                    </div>
+                </div>
+                <div class="gate-card-footer">
+                    <div class="gate-features">
+                        <span class="gate-feature"><span class="gate-feature-icon">🔬</span> Lab Analysis</span>
+                        <span class="gate-feature"><span class="gate-feature-icon">✒️</span> Digital Sign-off</span>
+                    </div>
+                    <span class="gate-cta">View Demo →</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Additional Resources -->
+        <div class="section-title">Additional Resources</div>
+        <div class="resources-grid">
+            <a href="npd_process_flow.html" class="resource-card">
+                <div class="resource-icon">🗺️</div>
+                <div class="resource-title">Process Flow Diagram</div>
+                <div class="resource-desc">Visual overview of the complete NPD/EPD workflow</div>
+            </a>
+            <a href="crm_product_request_module.md" class="resource-card" download>
+                <div class="resource-icon">📄</div>
+                <div class="resource-title">Technical Specification</div>
+                <div class="resource-desc">Database schema and implementation guide</div>
+            </a>
+            <div class="resource-card" style="opacity: 0.5; cursor: not-allowed;">
+                <div class="resource-icon">🔧</div>
+                <div class="resource-title">PHP Implementation</div>
+                <div class="resource-desc">Coming soon - Production-ready code</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-text">
+            <span class="footer-brand">Olidor Group</span> — CRM NPD Module Demo
+            <br>
+            Prototype Version 1.0 • January 2026
+        </p>
+    </footer>
+</body>
+</html>
